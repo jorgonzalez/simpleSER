@@ -10,6 +10,11 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
   the catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro,
   Nadie Sabe Nada, Punto de fuga, La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default).
 - Remembers where you left each episode; marks finished ones.
+- **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
+  progress in a notification). Downloaded episodes play from the phone. Tap the done mark to
+  delete one. Downloads are deleted automatically 1, 3, 5 (default), 7 or 14 days after they
+  finish (Ajustes); the check runs each time the app opens. Without downloads, nothing is
+  stored: episodes stream.
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2, x2,25, x2,50.
 - Sort the shows as you like (the arrows button in the top bar). News shows only the last 5 bulletins.
 - The bottom of the list shows the version, build number (git commit count) and commit.

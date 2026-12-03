@@ -6,6 +6,8 @@ import android.util.Xml
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -54,8 +56,68 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _speed = MutableStateFlow(settings.getFloat(KEY_SPEED, 1f))
     val speed: StateFlow<Float> = _speed
 
+    private val downloadsStore = Downloads(app)
+
+    /** Episode downloads by episode id. */
+    private val _downloads = MutableStateFlow<Map<String, DownloadStatus>>(emptyMap())
+    val downloads: StateFlow<Map<String, DownloadStatus>> = _downloads
+
+    /** Days to keep a finished download, one of [Downloads.KEEP_DAYS]. */
+    private val _keepDays = MutableStateFlow(settings.getInt(KEY_KEEP_DAYS, Downloads.DEFAULT_KEEP_DAYS))
+    val keepDays: StateFlow<Int> = _keepDays
+
+    private var watcher: Job? = null
+    private var cleanedUp = false
+
     init {
         refresh()
+        watchDownloads()
+    }
+
+    fun download(episode: Episode, show: Show) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { downloadsStore.start(episode, show.title) }
+            watchDownloads()
+        }
+    }
+
+    /** Cancels or deletes the download of an episode. */
+    fun deleteDownload(episodeId: String) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { downloadsStore.delete(episodeId) }
+            watchDownloads()
+        }
+    }
+
+    fun setKeepDays(days: Int) {
+        _keepDays.value = days
+        settings.edit().putInt(KEY_KEEP_DAYS, days).apply()
+    }
+
+    /**
+     * Deletes downloads older than [keepDays], once per app start. [playing] is the episode
+     * loaded in the player, which is kept so playback doesn't break.
+     */
+    fun cleanUpDownloads(playing: String?) {
+        if (cleanedUp) return
+        cleanedUp = true
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { downloadsStore.cleanUp(_keepDays.value, playing) }
+            watchDownloads()
+        }
+    }
+
+    /** Reads the download states, and keeps reading them every second while any is running. */
+    private fun watchDownloads() {
+        watcher?.cancel()
+        watcher = viewModelScope.launch {
+            while (true) {
+                val all = withContext(Dispatchers.IO) { downloadsStore.all() }
+                _downloads.value = all
+                if (all.values.none { it is DownloadStatus.Running }) break
+                delay(1_000)
+            }
+        }
     }
 
     fun setSpeed(value: Float) {
@@ -144,5 +206,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         const val KEY_ORDER = "order"
         const val KEY_SPEED = "speed"
         const val KEY_SHOWS = "shows"
+        const val KEY_KEEP_DAYS = "keepDays"
     }
 }

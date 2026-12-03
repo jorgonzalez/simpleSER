@@ -3,6 +3,7 @@ package com.simpleser.app
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import java.io.File
 
 /*
  * The URI also goes in RequestMetadata: items sent from a MediaController to the
@@ -20,9 +21,10 @@ fun liveItem(): MediaItem = item(
         .build(),
 )
 
-fun Episode.toMediaItem(show: Show, showImage: String?): MediaItem = item(
+/** Plays [localFile] if the episode is downloaded, otherwise streams it. */
+fun Episode.toMediaItem(show: Show, showImage: String?, localFile: File? = null): MediaItem = item(
     id = id,
-    url = url,
+    url = localFile?.let { Uri.fromFile(it).toString() } ?: url,
     metadata = MediaMetadata.Builder()
         .setTitle(title)
         .setArtist(show.title)

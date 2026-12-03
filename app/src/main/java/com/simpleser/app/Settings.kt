@@ -2,6 +2,9 @@ package com.simpleser.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,13 +28,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Settings: which programmes to show. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Settings: which programmes to show, and how long to keep downloads. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val all by vm.all.collectAsStateWithLifecycle()
     val enabled by vm.enabled.collectAsStateWithLifecycle()
+    val keepDays by vm.keepDays.collectAsStateWithLifecycle()
+    val downloads by vm.downloads.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -55,6 +61,33 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     Checkbox(checked = on, onCheckedChange = { vm.setEnabled(state.show.id, it) })
                     Text(state.show.title)
                 }
+            }
+            item {
+                SectionTitle("Borrar descargas después de")
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                ) {
+                    Downloads.KEEP_DAYS.forEach { days ->
+                        FilterChip(
+                            selected = days == keepDays,
+                            onClick = { vm.setKeepDays(days) },
+                            label = { Text(if (days == 1) "1 día" else "$days días") },
+                        )
+                    }
+                }
+                val done = downloads.values.filterIsInstance<DownloadStatus.Done>()
+                val mb = done.sumOf { it.file.length() } / 1_000_000
+                Text(
+                    when (done.size) {
+                        0 -> "No hay episodios descargados."
+                        1 -> "1 episodio descargado ($mb MB)."
+                        else -> "${done.size} episodios descargados ($mb MB)."
+                    } + " Se borran al abrir la app.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
             }
         }
     }

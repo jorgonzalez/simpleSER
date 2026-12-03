@@ -18,6 +18,8 @@ import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Forward30
@@ -28,6 +30,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -157,12 +160,14 @@ private fun playEpisode(
     episode: Episode,
     state: ShowState,
     speed: Float,
+    download: DownloadStatus?,
 ) {
     if (ui.currentId == episode.id && ui.error == null) {
         if (player.playWhenReady) player.pause() else player.play()
         return
     }
-    player.setMediaItem(episode.toMediaItem(state.show, state.feed?.imageUrl), positions.get(episode.id))
+    val file = (download as? DownloadStatus.Done)?.file
+    player.setMediaItem(episode.toMediaItem(state.show, state.feed?.imageUrl, file), positions.get(episode.id))
     player.setPlaybackSpeed(speed)
     player.prepare()
     player.play()
@@ -174,7 +179,12 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     val shows by vm.shows.collectAsStateWithLifecycle()
     val fullOnly by vm.fullOnly.collectAsStateWithLifecycle()
     val speed by vm.speed.collectAsStateWithLifecycle()
+    val downloads by vm.downloads.collectAsStateWithLifecycle()
     val ui = rememberPlayerUi(player)
+    // Clean up old downloads once the player is connected, so its episode can be spared.
+    LaunchedEffect(player) {
+        if (player != null) vm.cleanUpDownloads(player.currentMediaItem?.mediaId)
+    }
     var expanded by rememberSaveable { mutableStateOf(shows.firstOrNull()?.show?.id.orEmpty()) }
     var reordering by rememberSaveable { mutableStateOf(false) }
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
@@ -242,8 +252,13 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                         item { Hint("No hay episodios") }
                     }
                     items(episodes, key = { state.show.id + "/" + it.id }) { episode ->
-                        EpisodeRow(episode, ui, positions) {
-                            player?.let { playEpisode(it, ui, positions, episode, state, speed) }
+                        val download = downloads[episode.id]
+                        EpisodeRow(
+                            episode, ui, positions, download,
+                            onDownload = { vm.download(episode, state.show) },
+                            onDeleteDownload = { vm.deleteDownload(episode.id) },
+                        ) {
+                            player?.let { playEpisode(it, ui, positions, episode, state, speed, download) }
                         }
                     }
                 }
@@ -319,7 +334,15 @@ private fun ShowHeader(
 }
 
 @Composable
-private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onClick: () -> Unit) {
+private fun EpisodeRow(
+    episode: Episode,
+    ui: PlayerUi,
+    positions: Positions,
+    download: DownloadStatus?,
+    onDownload: () -> Unit,
+    onDeleteDownload: () -> Unit,
+    onClick: () -> Unit,
+) {
     val current = ui.currentId == episode.id
     // Re-read the saved position when this row's playback state changes.
     val saved = remember(episode.id, current, ui.isPlaying) { positions.get(episode.id) }
@@ -334,6 +357,12 @@ private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onC
             position > 0 && episode.durationSec != null ->
                 "quedan " + formatDuration(episode.durationSec * 1000 - position)
             else -> null
+        },
+        when (download) {
+            is DownloadStatus.Done -> "descargado"
+            is DownloadStatus.Running -> "descargando" + (download.progress?.let { " ${(it * 100).toInt()} %" } ?: "")
+            DownloadStatus.Failed -> "falló la descarga"
+            null -> null
         },
     ).joinToString(" · ")
 
@@ -351,12 +380,45 @@ private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onC
             )
             Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Spacer(Modifier.width(8.dp))
+        DownloadButton(episode.title, download, onDownload, onDeleteDownload)
         if (done && !current) {
             Icon(Icons.Filled.CheckCircle, "Escuchado", tint = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             PlayPauseIcon(playing = current && ui.isPlaying, buffering = current && ui.isBuffering, size = 28)
         }
+    }
+}
+
+/** Download, cancel (while running) or delete (when finished, after asking). */
+@Composable
+private fun DownloadButton(
+    title: String,
+    download: DownloadStatus?,
+    onDownload: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    var confirm by remember { mutableStateOf(false) }
+    when (download) {
+        null, DownloadStatus.Failed -> IconButton(onClick = onDownload) {
+            Icon(Icons.Filled.Download, "Descargar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        is DownloadStatus.Running -> IconButton(onClick = onDelete) {
+            val progress = download.progress
+            if (progress == null) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            else CircularProgressIndicator({ progress }, Modifier.size(20.dp), strokeWidth = 2.dp)
+        }
+        is DownloadStatus.Done -> IconButton(onClick = { confirm = true }) {
+            Icon(Icons.Filled.DownloadDone, "Descargado", tint = Yellow)
+        }
+    }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text("¿Borrar la descarga?") },
+            text = { Text(title) },
+            confirmButton = { TextButton(onClick = { confirm = false; onDelete() }) { Text("Borrar") } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
+        )
     }
 }
 
