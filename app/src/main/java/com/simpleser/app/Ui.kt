@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -23,6 +26,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,6 +41,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -92,6 +97,7 @@ class PlayerUi {
     var position by mutableLongStateOf(0L)
     var duration by mutableLongStateOf(0L)
     var error by mutableStateOf<String?>(null)
+    var speed by mutableFloatStateOf(1f)
 
     val isLive get() = currentId == Shows.LIVE_ID
 
@@ -104,6 +110,7 @@ class PlayerUi {
         isBuffering = p.playWhenReady && p.playbackState == Player.STATE_BUFFERING
         position = p.currentPosition
         duration = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
+        speed = p.playbackParameters.speed
         error = p.playerError?.let { "No se pudo reproducir (${it.errorCodeName})" }
     }
 }
@@ -136,16 +143,25 @@ private fun playLive(player: Player, ui: PlayerUi) {
     }
     // Always start fresh, so resuming jumps to what is on air now, not where you paused.
     player.setMediaItem(liveItem())
+    player.setPlaybackSpeed(1f)
     player.prepare()
     player.play()
 }
 
-private fun playEpisode(player: Player, ui: PlayerUi, positions: Positions, episode: Episode, state: ShowState) {
+private fun playEpisode(
+    player: Player,
+    ui: PlayerUi,
+    positions: Positions,
+    episode: Episode,
+    state: ShowState,
+    speed: Float,
+) {
     if (ui.currentId == episode.id && ui.error == null) {
         if (player.playWhenReady) player.pause() else player.play()
         return
     }
     player.setMediaItem(episode.toMediaItem(state.show, state.feed?.imageUrl), positions.get(episode.id))
+    player.setPlaybackSpeed(speed)
     player.prepare()
     player.play()
 }
@@ -155,20 +171,32 @@ private fun playEpisode(player: Player, ui: PlayerUi, positions: Positions, epis
 fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     val shows by vm.shows.collectAsStateWithLifecycle()
     val fullOnly by vm.fullOnly.collectAsStateWithLifecycle()
+    val speed by vm.speed.collectAsStateWithLifecycle()
     val ui = rememberPlayerUi(player)
-    var expanded by rememberSaveable { mutableStateOf(Shows.podcasts.first().id) }
+    var expanded by rememberSaveable { mutableStateOf(shows.first().show.id) }
+    var reordering by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("simpleSer") },
                 actions = {
+                    IconButton(onClick = { reordering = !reordering }) {
+                        if (reordering) Icon(Icons.Filled.Check, "Hecho")
+                        else Icon(Icons.Filled.SwapVert, "Ordenar")
+                    }
                     IconButton(onClick = vm::refresh) { Icon(Icons.Filled.Refresh, "Actualizar") }
                 },
             )
         },
         bottomBar = {
-            if (ui.currentId != null && player != null) MiniPlayer(ui, player)
+            if (ui.currentId != null && player != null) {
+                MiniPlayer(ui, player) {
+                    val next = nextSpeed(ui.speed)
+                    player.setPlaybackSpeed(next)
+                    vm.setSpeed(next)
+                }
+            }
         },
     ) { padding ->
         LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
@@ -183,10 +211,18 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
-            shows.forEach { state ->
-                val open = expanded == state.show.id
+            shows.forEachIndexed { index, state ->
+                val open = !reordering && expanded == state.show.id
                 item(key = state.show.id) {
-                    ShowHeader(state, open) { expanded = if (open) "" else state.show.id }
+                    ShowHeader(
+                        state = state,
+                        open = open,
+                        reordering = reordering,
+                        canMoveUp = index > 0,
+                        canMoveDown = index < shows.lastIndex,
+                        onMove = { by -> vm.move(state.show.id, by) },
+                        onClick = { expanded = if (open) "" else state.show.id },
+                    )
                 }
                 if (open) {
                     val episodes = state.visibleEpisodes(fullOnly)
@@ -195,7 +231,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                     }
                     items(episodes, key = { state.show.id + "/" + it.id }) { episode ->
                         EpisodeRow(episode, ui, positions) {
-                            player?.let { playEpisode(it, ui, positions, episode, state) }
+                            player?.let { playEpisode(it, ui, positions, episode, state, speed) }
                         }
                     }
                 }
@@ -226,16 +262,35 @@ private fun LiveCard(ui: PlayerUi, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ShowHeader(state: ShowState, open: Boolean, onClick: () -> Unit) {
+private fun ShowHeader(
+    state: ShowState,
+    open: Boolean,
+    reordering: Boolean,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMove: (Int) -> Unit,
+    onClick: () -> Unit,
+) {
     Column {
         HorizontalDivider()
         Row(
-            Modifier.fillMaxWidth().clickable(onClick = onClick).padding(16.dp),
+            Modifier.fillMaxWidth()
+                .clickable(enabled = !reordering, onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = if (reordering) 4.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(state.show.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            if (state.loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null)
+            if (reordering) {
+                IconButton(onClick = { onMove(-1) }, enabled = canMoveUp) {
+                    Icon(Icons.Filled.ArrowUpward, "Subir")
+                }
+                IconButton(onClick = { onMove(1) }, enabled = canMoveDown) {
+                    Icon(Icons.Filled.ArrowDownward, "Bajar")
+                }
+            } else {
+                if (state.loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null)
+            }
         }
         if (open && state.error != null) Hint("No se pudo cargar: ${state.error}")
     }
@@ -284,7 +339,7 @@ private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onC
 }
 
 @Composable
-private fun MiniPlayer(ui: PlayerUi, player: Player) {
+private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
     Surface(tonalElevation = 6.dp) {
         Column(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
             if (!ui.isLive && ui.duration > 0) {
@@ -317,6 +372,7 @@ private fun MiniPlayer(ui: PlayerUi, player: Player) {
                     )
                 }
                 if (!ui.isLive) {
+                    TextButton(onClick = onSpeedClick) { Text(formatSpeed(ui.speed)) }
                     IconButton(onClick = player::seekBack) { Icon(Icons.Filled.Replay, "Atrás 15 s") }
                 }
                 IconButton(onClick = {
@@ -359,6 +415,16 @@ private fun Hint(text: String) {
 }
 
 private val DATE = SimpleDateFormat("EEE d MMM", Locale.forLanguageTag("es-ES"))
+
+private val SPEEDS = listOf(1f, 1.25f, 1.5f, 2f, 2.25f, 2.5f)
+
+/** The next speed in [SPEEDS], back to 1x after the last. */
+fun nextSpeed(current: Float): Float = SPEEDS.firstOrNull { it > current + 0.01f } ?: SPEEDS.first()
+
+/** "x1", "x1,25", "x1,50", "x2". */
+fun formatSpeed(speed: Float): String =
+    if (speed % 1f == 0f) "x" + speed.toInt()
+    else "x" + String.format(Locale.forLanguageTag("es-ES"), "%.2f", speed)
 
 /** "2 h 28 min", "45 min", "<1 min". */
 fun formatDuration(ms: Long): String {
