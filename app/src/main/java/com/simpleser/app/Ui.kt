@@ -185,7 +185,8 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     LaunchedEffect(player) {
         if (player != null) vm.cleanUpDownloads(player.currentMediaItem?.mediaId)
     }
-    var expanded by rememberSaveable { mutableStateOf(shows.firstOrNull()?.show?.id.orEmpty()) }
+    // All shows start closed; "" means none is open.
+    var expanded by rememberSaveable { mutableStateOf("") }
     var reordering by rememberSaveable { mutableStateOf(false) }
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
 
