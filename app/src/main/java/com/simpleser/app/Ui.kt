@@ -65,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Player
@@ -180,7 +181,13 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     val fullOnly by vm.fullOnly.collectAsStateWithLifecycle()
     val speed by vm.speed.collectAsStateWithLifecycle()
     val downloads by vm.downloads.collectAsStateWithLifecycle()
+    val offline by vm.offline.collectAsStateWithLifecycle()
     val ui = rememberPlayerUi(player)
+    // Every time the app comes to the screen, update the feeds if there is internet.
+    LifecycleStartEffect(vm) {
+        vm.refreshIfOnline()
+        onStopOrDispose {}
+    }
     // Clean up old downloads once the player is connected, so its episode can be spared.
     LaunchedEffect(player) {
         if (player != null) vm.cleanUpDownloads(player.currentMediaItem?.mediaId)
@@ -204,7 +211,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                         if (reordering) Icon(Icons.Filled.Check, "Hecho")
                         else Icon(Icons.Filled.SwapVert, "Ordenar")
                     }
-                    IconButton(onClick = vm::refresh) { Icon(Icons.Filled.Refresh, "Actualizar") }
+                    IconButton(onClick = vm::refreshIfOnline) { Icon(Icons.Filled.Refresh, "Actualizar") }
                     IconButton(onClick = { settingsOpen = true }) { Icon(Icons.Filled.Settings, "Ajustes") }
                 },
             )
@@ -228,6 +235,9 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
         LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
             item {
                 LiveCard(ui) { player?.let { playLive(it, ui) } }
+            }
+            if (offline) {
+                item { Hint("Sin conexión: las listas no se han actualizado.") }
             }
             if (shows.isEmpty()) {
                 item { Hint("No hay programas elegidos. Elígelos en Ajustes (la rueda de arriba).") }

@@ -2,6 +2,8 @@ package com.simpleser.app
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.util.Xml
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -69,9 +71,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var watcher: Job? = null
     private var cleanedUp = false
 
+    /** True when the app opened without internet, so the lists couldn't be updated. */
+    private val _offline = MutableStateFlow(false)
+    val offline: StateFlow<Boolean> = _offline
+
     init {
-        refresh()
         watchDownloads()
+    }
+
+    /**
+     * Called each time the app comes to the screen: updates the feeds if the phone is online.
+     * Offline, it keeps what is shown and says so.
+     */
+    fun refreshIfOnline() {
+        _offline.value = !isOnline()
+        if (!_offline.value) refresh()
+    }
+
+    private fun isOnline(): Boolean {
+        val cm = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     fun download(episode: Episode, show: Show) {
@@ -168,9 +189,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         settings.edit().putBoolean(KEY_FULL_ONLY, value).apply()
     }
 
-    /** Reloads the shown shows; hidden ones load when they are turned on. */
+    /** Reloads the shown shows (skipping ones already loading); hidden ones load when turned on. */
     fun refresh() {
-        _all.value.filter { it.show.id in _enabled.value }.forEach { load(it.show) }
+        _all.value.filter { it.show.id in _enabled.value && !it.loading }.forEach { load(it.show) }
     }
 
     private fun load(show: Show) {

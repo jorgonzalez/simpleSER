@@ -9,6 +9,8 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
 - **Ajustes** (the gear in the top bar): tick which programmes to show. Besides the ones above,
   the catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro,
   Nadie Sabe Nada, Punto de fuga, La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default).
+- The lists update every time the app is opened, if there is internet. Without it, the app
+  keeps the lists it has and says it couldn't update them.
 - Remembers where you left each episode; marks finished ones.
 - **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
   progress in a notification). Downloaded episodes play from the phone. Tap the done mark to
