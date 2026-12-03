@@ -63,12 +63,21 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val SerRed = Color(0xFFE2001A)
+// Same colours as the app icon: dark yellow on black.
+private val Yellow = Color(0xFFD9A400)
+private val Black = Color(0xFF111111)
 
 @Composable
 fun SimpleSerTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = darkColorScheme(primary = SerRed, onPrimary = Color.White),
+        colorScheme = darkColorScheme(
+            primary = Yellow,
+            onPrimary = Black,
+            secondaryContainer = Color(0xFF3A2F00), // selected filter chip
+            onSecondaryContainer = Yellow,
+            background = Color(0xFF121212),
+            surface = Color(0xFF121212),
+        ),
         content = content,
     )
 }
@@ -200,7 +209,7 @@ private fun LiveCard(ui: PlayerUi, onClick: () -> Unit) {
     val active = ui.isLive && (ui.isPlaying || ui.isBuffering)
     Card(
         onClick = onClick,
-        colors = CardDefaults.cardColors(containerColor = SerRed, contentColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = Yellow, contentColor = Black),
         modifier = Modifier.fillMaxWidth().padding(16.dp),
     ) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -260,7 +269,7 @@ private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onC
                 episode.title,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                color = if (current) SerRed else Color.Unspecified,
+                color = if (current) Yellow else Color.Unspecified,
                 fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
             )
             Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

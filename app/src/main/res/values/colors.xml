@@ -1,5 +1,5 @@
 <resources>
     <color name="ser_dark">#FF121212</color>
-    <color name="ser_accent">#FFE2001A</color>
+    <color name="accent_yellow">#FFD9A400</color>
     <color name="icon_background">#FF111111</color>
 </resources>
