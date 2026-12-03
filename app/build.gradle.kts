@@ -4,6 +4,23 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// versionName is set by hand. The build number (versionCode) is the git commit count, so
+// every commit builds a higher number; the commit id says exactly what code a build is.
+val appVersionName = "0.1.0"
+
+fun git(vararg args: String): String? = try {
+    providers.exec {
+        commandLine("git", *args)
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().takeIf { it.isNotEmpty() }
+} catch (e: Exception) {
+    null
+}
+
+val gitCommitCount = git("rev-list", "--count", "HEAD")?.toIntOrNull() ?: 1
+val gitCommit = (git("rev-parse", "--short", "HEAD") ?: "unknown") +
+    if (git("status", "--porcelain") != null) "-dirty" else ""
+
 android {
     namespace = "com.simpleser.app"
     compileSdk = 35
@@ -12,8 +29,9 @@ android {
         applicationId = "com.simpleser.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = gitCommitCount
+        versionName = appVersionName
+        buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
     }
 
     buildTypes {
@@ -33,6 +51,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
