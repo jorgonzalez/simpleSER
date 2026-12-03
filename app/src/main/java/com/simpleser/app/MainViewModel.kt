@@ -1,0 +1,89 @@
+package com.simpleser.app
+
+import android.app.Application
+import android.content.Context
+import android.util.Xml
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+
+data class ShowState(
+    val show: Show,
+    val loading: Boolean = false,
+    val error: String? = null,
+    val feed: Feed? = null,
+) {
+    fun visibleEpisodes(fullOnly: Boolean): List<Episode> =
+        feed?.episodes.orEmpty()
+            .filter { !fullOnly || show.fullPattern?.containsMatchIn(it.title) ?: true }
+            .take(MAX_EPISODES)
+
+    private companion object {
+        const val MAX_EPISODES = 20
+    }
+}
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val parser = FeedParser { Xml.newPullParser() }
+    private val settings = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    private val _shows = MutableStateFlow(Shows.podcasts.map { ShowState(it) })
+    val shows: StateFlow<List<ShowState>> = _shows
+
+    private val _fullOnly = MutableStateFlow(settings.getBoolean(KEY_FULL_ONLY, true))
+    val fullOnly: StateFlow<Boolean> = _fullOnly
+
+    init {
+        refresh()
+    }
+
+    fun setFullOnly(value: Boolean) {
+        _fullOnly.value = value
+        settings.edit().putBoolean(KEY_FULL_ONLY, value).apply()
+    }
+
+    fun refresh() {
+        Shows.podcasts.forEach(::load)
+    }
+
+    private fun load(show: Show) {
+        viewModelScope.launch {
+            set(show) { it.copy(loading = true, error = null) }
+            try {
+                val feed = withContext(Dispatchers.IO) { fetch(show.feedUrl) }
+                set(show) { it.copy(loading = false, feed = feed) }
+            } catch (e: Exception) {
+                set(show) { it.copy(loading = false, error = e.message ?: e.javaClass.simpleName) }
+            }
+        }
+    }
+
+    private fun set(show: Show, change: (ShowState) -> ShowState) {
+        _shows.update { list -> list.map { if (it.show.id == show.id) change(it) else it } }
+    }
+
+    private fun fetch(url: String): Feed {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 15_000
+        conn.readTimeout = 15_000
+        try {
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
+            return conn.inputStream.use { parser.parse(it) }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private companion object {
+        const val KEY_FULL_ONLY = "fullOnly"
+    }
+}

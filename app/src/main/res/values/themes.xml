@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SimpleSer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ser_dark</item>
+        <item name="android:statusBarColor">@color/ser_dark</item>
+        <item name="android:navigationBarColor">@color/ser_dark</item>
+    </style>
+</resources>

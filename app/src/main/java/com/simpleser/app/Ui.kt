@@ -1,0 +1,371 @@
+package com.simpleser.app
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Forward30
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.C
+import androidx.media3.common.Player
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+private val SerRed = Color(0xFFE2001A)
+
+@Composable
+fun SimpleSerTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = darkColorScheme(primary = SerRed, onPrimary = Color.White),
+        content = content,
+    )
+}
+
+/** What the player is doing, as Compose state. */
+class PlayerUi {
+    var currentId by mutableStateOf<String?>(null)
+    var title by mutableStateOf("")
+    var artist by mutableStateOf("")
+    var isPlaying by mutableStateOf(false)
+    var isBuffering by mutableStateOf(false)
+    var position by mutableLongStateOf(0L)
+    var duration by mutableLongStateOf(0L)
+    var error by mutableStateOf<String?>(null)
+
+    val isLive get() = currentId == Shows.LIVE_ID
+
+    fun sync(p: Player) {
+        val item = p.currentMediaItem
+        currentId = item?.mediaId
+        title = item?.mediaMetadata?.title?.toString().orEmpty()
+        artist = item?.mediaMetadata?.artist?.toString().orEmpty()
+        isPlaying = p.isPlaying
+        isBuffering = p.playWhenReady && p.playbackState == Player.STATE_BUFFERING
+        position = p.currentPosition
+        duration = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
+        error = p.playerError?.let { "No se pudo reproducir (${it.errorCodeName})" }
+    }
+}
+
+@Composable
+fun rememberPlayerUi(player: Player?): PlayerUi {
+    val ui = remember { PlayerUi() }
+    DisposableEffect(player) {
+        if (player == null) return@DisposableEffect onDispose {}
+        val listener = object : Player.Listener {
+            override fun onEvents(p: Player, events: Player.Events) = ui.sync(p)
+        }
+        ui.sync(player)
+        player.addListener(listener)
+        onDispose { player.removeListener(listener) }
+    }
+    LaunchedEffect(player, ui.isPlaying) {
+        while (player != null && ui.isPlaying) {
+            ui.position = player.currentPosition
+            delay(500)
+        }
+    }
+    return ui
+}
+
+private fun playLive(player: Player, ui: PlayerUi) {
+    if (ui.isLive && player.playWhenReady && ui.error == null) {
+        player.pause()
+        return
+    }
+    // Always start fresh, so resuming jumps to what is on air now, not where you paused.
+    player.setMediaItem(liveItem())
+    player.prepare()
+    player.play()
+}
+
+private fun playEpisode(player: Player, ui: PlayerUi, positions: Positions, episode: Episode, state: ShowState) {
+    if (ui.currentId == episode.id && ui.error == null) {
+        if (player.playWhenReady) player.pause() else player.play()
+        return
+    }
+    player.setMediaItem(episode.toMediaItem(state.show, state.feed?.imageUrl), positions.get(episode.id))
+    player.prepare()
+    player.play()
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
+    val shows by vm.shows.collectAsStateWithLifecycle()
+    val fullOnly by vm.fullOnly.collectAsStateWithLifecycle()
+    val ui = rememberPlayerUi(player)
+    var expanded by rememberSaveable { mutableStateOf(Shows.podcasts.first().id) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("simpleSer") },
+                actions = {
+                    IconButton(onClick = vm::refresh) { Icon(Icons.Filled.Refresh, "Actualizar") }
+                },
+            )
+        },
+        bottomBar = {
+            if (ui.currentId != null && player != null) MiniPlayer(ui, player)
+        },
+    ) { padding ->
+        LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
+            item {
+                LiveCard(ui) { player?.let { playLive(it, ui) } }
+            }
+            item {
+                FilterChip(
+                    selected = fullOnly,
+                    onClick = { vm.setFullOnly(!fullOnly) },
+                    label = { Text("Solo programas completos") },
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
+            shows.forEach { state ->
+                val open = expanded == state.show.id
+                item(key = state.show.id) {
+                    ShowHeader(state, open) { expanded = if (open) "" else state.show.id }
+                }
+                if (open) {
+                    val episodes = state.visibleEpisodes(fullOnly)
+                    if (!state.loading && state.error == null && episodes.isEmpty()) {
+                        item { Hint("No hay episodios") }
+                    }
+                    items(episodes, key = { state.show.id + "/" + it.id }) { episode ->
+                        EpisodeRow(episode, ui, positions) {
+                            player?.let { playEpisode(it, ui, positions, episode, state) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveCard(ui: PlayerUi, onClick: () -> Unit) {
+    val active = ui.isLive && (ui.isPlaying || ui.isBuffering)
+    Card(
+        onClick = onClick,
+        colors = CardDefaults.cardColors(containerColor = SerRed, contentColor = Color.White),
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+    ) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Radio, null, Modifier.size(40.dp))
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Cadena SER", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(if (active) "Sonando en directo" else "Escuchar en directo")
+                if (ui.isLive && ui.error != null) Text(ui.error!!, style = MaterialTheme.typography.bodySmall)
+            }
+            PlayPauseIcon(playing = active, buffering = ui.isLive && ui.isBuffering, size = 48)
+        }
+    }
+}
+
+@Composable
+private fun ShowHeader(state: ShowState, open: Boolean, onClick: () -> Unit) {
+    Column {
+        HorizontalDivider()
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = onClick).padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(state.show.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            if (state.loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null)
+        }
+        if (open && state.error != null) Hint("No se pudo cargar: ${state.error}")
+    }
+}
+
+@Composable
+private fun EpisodeRow(episode: Episode, ui: PlayerUi, positions: Positions, onClick: () -> Unit) {
+    val current = ui.currentId == episode.id
+    // Re-read the saved position when this row's playback state changes.
+    val saved = remember(episode.id, current, ui.isPlaying) { positions.get(episode.id) }
+    val done = remember(episode.id, current, ui.isPlaying) { positions.isDone(episode.id) }
+    val position = if (current) ui.position else saved
+    val details = listOfNotNull(
+        episode.published?.let { DATE.format(Date(it)) },
+        episode.durationSec?.let { formatDuration(it * 1000) },
+        when {
+            current && ui.error != null -> ui.error
+            done && !current -> "escuchado"
+            position > 0 && episode.durationSec != null ->
+                "quedan " + formatDuration(episode.durationSec * 1000 - position)
+            else -> null
+        },
+    ).joinToString(" · ")
+
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                episode.title,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = if (current) SerRed else Color.Unspecified,
+                fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
+            )
+            Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(8.dp))
+        if (done && !current) {
+            Icon(Icons.Filled.CheckCircle, "Escuchado", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            PlayPauseIcon(playing = current && ui.isPlaying, buffering = current && ui.isBuffering, size = 28)
+        }
+    }
+}
+
+@Composable
+private fun MiniPlayer(ui: PlayerUi, player: Player) {
+    Surface(tonalElevation = 6.dp) {
+        Column(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            if (!ui.isLive && ui.duration > 0) {
+                var dragging by remember { mutableStateOf(false) }
+                var dragValue by remember { mutableFloatStateOf(0f) }
+                Slider(
+                    value = if (dragging) dragValue else ui.position.toFloat().coerceIn(0f, ui.duration.toFloat()),
+                    valueRange = 0f..ui.duration.toFloat(),
+                    onValueChange = { dragging = true; dragValue = it },
+                    onValueChangeFinished = {
+                        player.seekTo(dragValue.toLong())
+                        ui.position = dragValue.toLong()
+                        dragging = false
+                    },
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    val shown = if (dragging) dragValue.toLong() else ui.position
+                    Text(formatClock(shown), style = MaterialTheme.typography.labelSmall)
+                    Text("-" + formatClock(ui.duration - shown), style = MaterialTheme.typography.labelSmall)
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(ui.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        ui.error ?: ui.artist,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (!ui.isLive) {
+                    IconButton(onClick = player::seekBack) { Icon(Icons.Filled.Replay, "Atrás 15 s") }
+                }
+                IconButton(onClick = {
+                    when {
+                        ui.isLive -> playLive(player, ui)
+                        ui.error != null -> { player.prepare(); player.play() }
+                        player.playWhenReady -> player.pause()
+                        else -> player.play()
+                    }
+                }) {
+                    PlayPauseIcon(playing = ui.isPlaying, buffering = ui.isBuffering, size = 32)
+                }
+                if (!ui.isLive) {
+                    IconButton(onClick = player::seekForward) { Icon(Icons.Filled.Forward30, "Adelante 30 s") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayPauseIcon(playing: Boolean, buffering: Boolean, size: Int) {
+    Box(Modifier.size(size.dp), contentAlignment = Alignment.Center) {
+        when {
+            buffering -> CircularProgressIndicator(Modifier.size((size * 0.7).dp), strokeWidth = 2.dp, color = LocalContentColor.current)
+            playing -> Icon(Icons.Filled.Pause, "Pausa", Modifier.size(size.dp))
+            else -> Icon(Icons.Filled.PlayArrow, "Reproducir", Modifier.size(size.dp))
+        }
+    }
+}
+
+@Composable
+private fun Hint(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+private val DATE = SimpleDateFormat("EEE d MMM", Locale.forLanguageTag("es-ES"))
+
+/** "2 h 28 min", "45 min", "<1 min". */
+fun formatDuration(ms: Long): String {
+    val minutes = (ms / 60_000).coerceAtLeast(0)
+    return when {
+        minutes == 0L -> "<1 min"
+        minutes < 60 -> "$minutes min"
+        else -> "${minutes / 60} h ${minutes % 60} min"
+    }
+}
+
+/** "1:02:03" or "2:03". */
+fun formatClock(ms: Long): String {
+    val s = (ms / 1000).coerceAtLeast(0)
+    val h = s / 3600
+    val m = (s % 3600) / 60
+    val sec = s % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
+}
