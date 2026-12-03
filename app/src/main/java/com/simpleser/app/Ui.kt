@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -174,8 +175,14 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     val fullOnly by vm.fullOnly.collectAsStateWithLifecycle()
     val speed by vm.speed.collectAsStateWithLifecycle()
     val ui = rememberPlayerUi(player)
-    var expanded by rememberSaveable { mutableStateOf(shows.first().show.id) }
+    var expanded by rememberSaveable { mutableStateOf(shows.firstOrNull()?.show?.id.orEmpty()) }
     var reordering by rememberSaveable { mutableStateOf(false) }
+    var settingsOpen by rememberSaveable { mutableStateOf(false) }
+
+    if (settingsOpen) {
+        SettingsScreen(vm) { settingsOpen = false }
+        return
+    }
 
     Scaffold(
         topBar = {
@@ -187,6 +194,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                         else Icon(Icons.Filled.SwapVert, "Ordenar")
                     }
                     IconButton(onClick = vm::refresh) { Icon(Icons.Filled.Refresh, "Actualizar") }
+                    IconButton(onClick = { settingsOpen = true }) { Icon(Icons.Filled.Settings, "Ajustes") }
                 },
             )
         },
@@ -203,6 +211,9 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
         LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
             item {
                 LiveCard(ui) { player?.let { playLive(it, ui) } }
+            }
+            if (shows.isEmpty()) {
+                item { Hint("No hay programas elegidos. Elígelos en Ajustes (la rueda de arriba).") }
             }
             item {
                 FilterChip(

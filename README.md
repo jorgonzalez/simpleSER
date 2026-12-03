@@ -6,13 +6,16 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
 - **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (hourly bulletins),
   Todo Concostrina, Cualquier tiempo pasado fue anterior and Sastre y Maldonado, from their public RSS feeds.
   "Solo programas completos" hides the short sections and keeps whole programmes / hours.
+- **Ajustes** (the gear in the top bar): tick which programmes to show. Besides the ones above,
+  the catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro,
+  Nadie Sabe Nada, Punto de fuga, La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default).
 - Remembers where you left each episode; marks finished ones.
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2, x2,25, x2,50.
 - Sort the shows as you like (the arrows button in the top bar). News shows only the last 5 bulletins.
 - The bottom of the list shows the version, build number (git commit count) and commit.
 - Background playback with notification, lock screen and headset controls (Media3).
 
-To change the shows, edit `app/src/main/java/com/simpleser/app/Shows.kt`
+To add a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt`
 (the id is the slug in `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
 
 ## Install

@@ -11,6 +11,8 @@ data class Show(
     val fullPattern: Regex? = null,
     /** How many of the latest episodes to list. */
     val maxEpisodes: Int = 20,
+    /** Shown before the user picks programmes in the settings. */
+    val defaultOn: Boolean = true,
 ) {
     val feedUrl: String
         get() = "https://fapi-top.prisasd.com/podcast/playser/$id/itunestfp/podcast.xml"
@@ -21,8 +23,11 @@ object Shows {
     const val LIVE_URL = "https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3"
     const val LIVE_ID = "live"
 
-    /** The shows the app offers. Add or remove entries here. */
-    val podcasts = listOf(
+    /**
+     * Every programme the app offers, in the default order. The user picks which ones to
+     * show in the settings. Check a feed's real titles with curl before adding it here.
+     */
+    val catalog = listOf(
         Show(
             "hoy_por_hoy", "Hoy por Hoy",
             Regex("""^Las \d+ de Hoy por Hoy|Programa completo""", RegexOption.IGNORE_CASE),
@@ -41,5 +46,35 @@ object Shows {
         Show("cualquier_tiempo_pasado_fue_anterior", "Todo Concostrina"),
         Show("todo_concostrina", "Cualquier tiempo pasado fue anterior"),
         Show("sastre_y_maldonado", "Sastre y Maldonado"),
+
+        // Off until the user turns them on in the settings.
+        Show(
+            "el_larguero", "El Larguero",
+            Regex("""^El Larguero (completo|a las? \d)""", RegexOption.IGNORE_CASE), defaultOn = false,
+        ),
+        Show(
+            "a_vivir_que_son_dos_dias", "A vivir que son dos días",
+            Regex("""^A Vivir a las \d|Programa completo""", RegexOption.IGNORE_CASE), defaultOn = false,
+        ),
+        Show(
+            "carrusel_deportivo", "Carrusel Deportivo",
+            Regex("""^Carrusel .* a las \d|^Los Partidos de la Jornada""", RegexOption.IGNORE_CASE),
+            defaultOn = false,
+        ),
+        Show("el_faro", "El Faro", Regex("""^El Faro \|""", RegexOption.IGNORE_CASE), defaultOn = false),
+        Show("nadie_sabe_nada", "Nadie Sabe Nada", defaultOn = false),
+        Show("punto_de_fuga", "Punto de fuga", defaultOn = false),
+        Show(
+            "la_hora_extra", "La Hora Extra",
+            Regex("""^La Hora Extra \|""", RegexOption.IGNORE_CASE), defaultOn = false,
+        ),
+        Show(
+            "hoy_por_hoy_madrid", "Hoy por Hoy Madrid",
+            Regex("""^Hoy por Hoy Madrid \(""", RegexOption.IGNORE_CASE), defaultOn = false,
+        ),
+        Show(
+            "matinal_ser", "Matinal SER",
+            Regex("""^Matinal SER \(""", RegexOption.IGNORE_CASE), defaultOn = false,
+        ),
     )
 }
