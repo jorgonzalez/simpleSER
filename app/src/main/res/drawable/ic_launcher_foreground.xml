@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "SER" in bold white block letters, centred in the adaptive-icon safe zone (circle of radius 33). -->
+<!--
+  "SER" in dark yellow block letters on black, centred in the adaptive-icon safe zone
+  (circle of radius 33). The S has long flat top and bottom bars; the R's bowl matches it.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -10,25 +13,25 @@
         android:pivotY="54"
         android:scaleX="1.1"
         android:scaleY="1.1">
-        <!-- S: two stacked bowls -->
+        <!-- S -->
         <path
-            android:strokeColor="#FFFFFFFF"
+            android:strokeColor="#FFD9A400"
             android:strokeWidth="5"
-            android:pathData="M39.33,46.88A5,4.75 0,1 0,35 54A5,4.75 0,1 1,30.67 61.13" />
+            android:pathData="M42.5,44.5H33.5A3.5,3.5 0,0 0,30 48V50.5A3.5,3.5 0,0 0,33.5 54H36.5A3.5,3.5 0,0 1,40 57.5V60A3.5,3.5 0,0 1,36.5 63.5H27.5" />
         <!-- E -->
         <path
-            android:fillColor="#FFFFFFFF"
+            android:fillColor="#FFD9A400"
             android:pathData="M46.5,42h15v5h-10v4.5h8.5v5h-8.5v4.5h10v5h-15z" />
         <!-- R: stem, bowl, leg -->
         <path
-            android:fillColor="#FFFFFFFF"
+            android:fillColor="#FFD9A400"
             android:pathData="M65.5,42h5v24h-5z" />
         <path
-            android:strokeColor="#FFFFFFFF"
+            android:strokeColor="#FFD9A400"
             android:strokeWidth="5"
-            android:pathData="M68,44.5H73A5,4.75 0,0 1,73 54H68" />
+            android:pathData="M68,44.5H74.5A3.5,3.5 0,0 1,78 48V50.5A3.5,3.5 0,0 1,74.5 54H68" />
         <path
-            android:fillColor="#FFFFFFFF"
+            android:fillColor="#FFD9A400"
             android:pathData="M71.5,54L76.5,54L81,66L75.5,66Z" />
     </group>
 </vector>
