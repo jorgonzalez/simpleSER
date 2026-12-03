@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -37,6 +38,7 @@ data class ShowState(
 class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val parser = FeedParser { Xml.newPullParser() }
+    private val cache = FeedCache(File(app.filesDir, "feeds"))
     private val settings = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     /** Every show in the catalog, in the user's order. */
@@ -76,7 +78,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val offline: StateFlow<Boolean> = _offline
 
     init {
+        _all.value.filter { it.show.id in _enabled.value }.forEach { showCached(it.show) }
         watchDownloads()
+    }
+
+    /** Shows the saved list of [show], unless a fresh one is already there. */
+    private fun showCached(show: Show) {
+        viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) { cache.load(show.id) } ?: return@launch
+            set(show) { if (it.feed == null) it.copy(feed = saved) else it }
+        }
     }
 
     /**
@@ -167,7 +178,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _enabled.update { if (on) it + showId else it - showId }
         settings.edit().putString(KEY_SHOWS, _enabled.value.joinToString(",")).apply()
         val state = _all.value.firstOrNull { it.show.id == showId } ?: return
-        if (on && state.feed == null && !state.loading) load(state.show)
+        if (on && state.feed == null && !state.loading) {
+            showCached(state.show)
+            load(state.show)
+        }
     }
 
     /** The user's order; shows added to [Shows] later go at the end. */
@@ -198,7 +212,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             set(show) { it.copy(loading = true, error = null) }
             try {
-                val feed = withContext(Dispatchers.IO) { fetch(show.feedUrl) }
+                val feed = withContext(Dispatchers.IO) { fetch(show.feedUrl).also { cache.save(show.id, it) } }
                 set(show) { it.copy(loading = false, feed = feed) }
             } catch (e: Exception) {
                 set(show) { it.copy(loading = false, error = e.message ?: e.javaClass.simpleName) }

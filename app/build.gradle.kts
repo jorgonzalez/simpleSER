@@ -76,4 +76,6 @@ dependencies {
     testImplementation(libs.junit)
     // Real XmlPullParser for JVM unit tests (android.jar only has stubs).
     testImplementation(libs.kxml2)
+    // Real org.json for FeedCacheTest (android.jar only has stubs).
+    testImplementation(libs.org.json)
 }
