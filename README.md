@@ -15,6 +15,26 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
 To change the shows, edit `app/src/main/java/com/simpleser/app/Shows.kt`
 (the id is the slug in `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
 
+## Install
+
+There is no store release; you build the APK yourself and install it over USB.
+
+1. Requirements: Android Studio (it brings the Android SDK, `adb` and a JDK 17/21) and an
+   Android phone with Android 8.0 or later.
+2. On the phone: Settings → About phone → tap "Build number" 7 times to enable developer
+   options, then Settings → System → Developer options → turn on **USB debugging**.
+3. Connect the phone by USB and accept the "Allow USB debugging?" prompt.
+4. In this folder, build and install:
+
+   ```sh
+   ./gradlew assembleDebug
+   ~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+   With more than one device connected, add `-s <serial>` after `adb` (see `adb devices`).
+5. Open **simpleSer** from the app drawer. Updating is the same command; your positions and
+   settings are kept.
+
 ## Build
 
 ```sh
