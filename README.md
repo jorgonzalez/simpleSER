@@ -17,7 +17,7 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
   stored: episodes stream.
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2, x2,25, x2,50.
 - Sort the shows as you like (the arrows button in the top bar). News shows only the last 5 bulletins.
-- The bottom of the list shows the version, build number (git commit count) and commit.
+- The bottom of the screen always shows the version, build number (git commit count) and commit.
 - Background playback with notification, lock screen and headset controls (Media3).
 
 To add a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt`

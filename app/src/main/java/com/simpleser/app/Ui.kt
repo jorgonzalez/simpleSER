@@ -209,11 +209,17 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
             )
         },
         bottomBar = {
-            if (ui.currentId != null && player != null) {
-                MiniPlayer(ui, player) {
-                    val next = nextSpeed(ui.speed)
-                    player.setPlaybackSpeed(next)
-                    vm.setSpeed(next)
+            // Always on screen: the mini player (while something is loaded) and the version line.
+            Surface(tonalElevation = if (ui.currentId != null) 6.dp else 0.dp) {
+                Column(Modifier.navigationBarsPadding()) {
+                    if (ui.currentId != null && player != null) {
+                        MiniPlayer(ui, player) {
+                            val next = nextSpeed(ui.speed)
+                            player.setPlaybackSpeed(next)
+                            vm.setSpeed(next)
+                        }
+                    }
+                    VersionLine()
                 }
             }
         },
@@ -263,16 +269,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                     }
                 }
             }
-            item {
-                HorizontalDivider()
-                Text(
-                    "simpleSer ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} (${BuildConfig.GIT_COMMIT})",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                )
-            }
+            item { HorizontalDivider() }
         }
     }
 }
@@ -423,55 +420,64 @@ private fun DownloadButton(
 }
 
 @Composable
+private fun VersionLine() {
+    Text(
+        "simpleSer ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} (${BuildConfig.GIT_COMMIT})",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    )
+}
+
+@Composable
 private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
-    Surface(tonalElevation = 6.dp) {
-        Column(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            if (!ui.isLive && ui.duration > 0) {
-                var dragging by remember { mutableStateOf(false) }
-                var dragValue by remember { mutableFloatStateOf(0f) }
-                Slider(
-                    value = if (dragging) dragValue else ui.position.toFloat().coerceIn(0f, ui.duration.toFloat()),
-                    valueRange = 0f..ui.duration.toFloat(),
-                    onValueChange = { dragging = true; dragValue = it },
-                    onValueChangeFinished = {
-                        player.seekTo(dragValue.toLong())
-                        ui.position = dragValue.toLong()
-                        dragging = false
-                    },
-                )
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    val shown = if (dragging) dragValue.toLong() else ui.position
-                    Text(formatClock(shown), style = MaterialTheme.typography.labelSmall)
-                    Text("-" + formatClock(ui.duration - shown), style = MaterialTheme.typography.labelSmall)
-                }
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+        if (!ui.isLive && ui.duration > 0) {
+            var dragging by remember { mutableStateOf(false) }
+            var dragValue by remember { mutableFloatStateOf(0f) }
+            Slider(
+                value = if (dragging) dragValue else ui.position.toFloat().coerceIn(0f, ui.duration.toFloat()),
+                valueRange = 0f..ui.duration.toFloat(),
+                onValueChange = { dragging = true; dragValue = it },
+                onValueChangeFinished = {
+                    player.seekTo(dragValue.toLong())
+                    ui.position = dragValue.toLong()
+                    dragging = false
+                },
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                val shown = if (dragging) dragValue.toLong() else ui.position
+                Text(formatClock(shown), style = MaterialTheme.typography.labelSmall)
+                Text("-" + formatClock(ui.duration - shown), style = MaterialTheme.typography.labelSmall)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(ui.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        ui.error ?: ui.artist,
-                        maxLines = 1,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(ui.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                Text(
+                    ui.error ?: ui.artist,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (!ui.isLive) {
+                TextButton(onClick = onSpeedClick) { Text(formatSpeed(ui.speed)) }
+                IconButton(onClick = player::seekBack) { Icon(Icons.Filled.Replay, "Atrás 15 s") }
+            }
+            IconButton(onClick = {
+                when {
+                    ui.isLive -> playLive(player, ui)
+                    ui.error != null -> { player.prepare(); player.play() }
+                    player.playWhenReady -> player.pause()
+                    else -> player.play()
                 }
-                if (!ui.isLive) {
-                    TextButton(onClick = onSpeedClick) { Text(formatSpeed(ui.speed)) }
-                    IconButton(onClick = player::seekBack) { Icon(Icons.Filled.Replay, "Atrás 15 s") }
-                }
-                IconButton(onClick = {
-                    when {
-                        ui.isLive -> playLive(player, ui)
-                        ui.error != null -> { player.prepare(); player.play() }
-                        player.playWhenReady -> player.pause()
-                        else -> player.play()
-                    }
-                }) {
-                    PlayPauseIcon(playing = ui.isPlaying, buffering = ui.isBuffering, size = 32)
-                }
-                if (!ui.isLive) {
-                    IconButton(onClick = player::seekForward) { Icon(Icons.Filled.Forward30, "Adelante 30 s") }
-                }
+            }) {
+                PlayPauseIcon(playing = ui.isPlaying, buffering = ui.isBuffering, size = 32)
+            }
+            if (!ui.isLive) {
+                IconButton(onClick = player::seekForward) { Icon(Icons.Filled.Forward30, "Adelante 30 s") }
             }
         }
     }
