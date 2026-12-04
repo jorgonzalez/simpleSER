@@ -7,6 +7,8 @@ build records its commit id; both show at the bottom of the main screen.
 ## Unreleased
 
 - The app is now called simpleSER.
+- Fixed: downloads are no longer deleted when the app opens. They are kept for the
+  days chosen in Ajustes and then deleted in the background.
 
 ## 0.1.0 - 2026-12-03
 

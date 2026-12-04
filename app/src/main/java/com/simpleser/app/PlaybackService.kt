@@ -22,6 +22,7 @@ class PlaybackService : MediaSessionService() {
 
     private var session: MediaSession? = null
     private lateinit var positions: Positions
+    private lateinit var downloads: Downloads
     private val handler = Handler(Looper.getMainLooper())
 
     private val saver = object : Runnable {
@@ -34,6 +35,7 @@ class PlaybackService : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
         positions = Positions(this)
+        downloads = Downloads(this)
 
         val player = ExoPlayer.Builder(this)
             .setAudioAttributes(
@@ -53,6 +55,11 @@ class PlaybackService : MediaSessionService() {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 handler.removeCallbacks(saver)
                 if (isPlaying) handler.postDelayed(saver, SAVE_EVERY_MS) else savePosition()
+            }
+
+            // Tell the download cleanup which episode not to delete.
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                downloads.playing = mediaItem?.mediaId
             }
 
             override fun onPlaybackStateChanged(state: Int) {
@@ -106,6 +113,7 @@ class PlaybackService : MediaSessionService() {
     override fun onDestroy() {
         handler.removeCallbacks(saver)
         savePosition()
+        downloads.playing = null
         session?.run {
             player.release()
             release()

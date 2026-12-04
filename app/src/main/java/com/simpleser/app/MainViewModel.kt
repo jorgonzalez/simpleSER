@@ -67,11 +67,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val downloads: StateFlow<Map<String, DownloadStatus>> = _downloads
 
     /** Days to keep a finished download, one of [Downloads.KEEP_DAYS]. */
-    private val _keepDays = MutableStateFlow(settings.getInt(KEY_KEEP_DAYS, Downloads.DEFAULT_KEEP_DAYS))
+    private val _keepDays = MutableStateFlow(settings.getInt(Downloads.KEY_KEEP_DAYS, Downloads.DEFAULT_KEEP_DAYS))
     val keepDays: StateFlow<Int> = _keepDays
 
     private var watcher: Job? = null
-    private var cleanedUp = false
 
     /** True when the app opened without internet, so the lists couldn't be updated. */
     private val _offline = MutableStateFlow(false)
@@ -121,26 +120,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Days to keep downloads; [CleanupWorker] deletes them after that, in the background. */
     fun setKeepDays(days: Int) {
         _keepDays.value = days
-        settings.edit().putInt(KEY_KEEP_DAYS, days).apply()
+        settings.edit().putInt(Downloads.KEY_KEEP_DAYS, days).apply()
     }
 
     /**
-     * Deletes downloads older than [keepDays], once per app start. [playing] is the episode
-     * loaded in the player, which is kept so playback doesn't break.
+     * Reads the download states (the background cleanup may have deleted some), and keeps
+     * reading them every second while any is running.
      */
-    fun cleanUpDownloads(playing: String?) {
-        if (cleanedUp) return
-        cleanedUp = true
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) { downloadsStore.cleanUp(_keepDays.value, playing) }
-            watchDownloads()
-        }
-    }
-
-    /** Reads the download states, and keeps reading them every second while any is running. */
-    private fun watchDownloads() {
+    fun watchDownloads() {
         watcher?.cancel()
         watcher = viewModelScope.launch {
             while (true) {
@@ -241,6 +231,5 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         const val KEY_ORDER = "order"
         const val KEY_SPEED = "speed"
         const val KEY_SHOWS = "shows"
-        const val KEY_KEEP_DAYS = "keepDays"
     }
 }
