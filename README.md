@@ -14,7 +14,7 @@ accounts, no ads, no tracking.
 (Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
 in [releases/](releases/).
 
-SHA-256 of simpleSER-0.2.1.apk: `0258f22c3a0018adf164d49fa6b32870b8cc96c6bf8bc38d69dad72699349d3b`
+SHA-256 of simpleSER-0.2.1.apk: `cc5a738d0776f24b04e8c210cb43e455597552e5b8ce70edb7975d40b9a11f5f`
 
 ## Install
 
