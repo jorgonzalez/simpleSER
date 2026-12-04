@@ -6,6 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- Playback speeds are x1, x1,25, x1,50 and x2; x2,25 and x2,50 are gone (a saved one
+  becomes x2).
 - Keep playing the same programme: in Ajustes, "Al terminar un episodio" can stop (as
   before), or go on to the next older or next newer episode of the same programme,
   skipping finished ones and resuming where each was left.
