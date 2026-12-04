@@ -83,7 +83,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                         0 -> "No hay episodios descargados."
                         1 -> "1 episodio descargado ($mb MB)."
                         else -> "${done.size} episodios descargados ($mb MB)."
-                    } + " Se borran al abrir la app.",
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

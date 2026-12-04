@@ -186,11 +186,8 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     // Every time the app comes to the screen, update the feeds if there is internet.
     LifecycleStartEffect(vm) {
         vm.refreshIfOnline()
+        vm.watchDownloads()
         onStopOrDispose {}
-    }
-    // Clean up old downloads once the player is connected, so its episode can be spared.
-    LaunchedEffect(player) {
-        if (player != null) vm.cleanUpDownloads(player.currentMediaItem?.mediaId)
     }
     // All shows start closed; "" means none is open.
     var expanded by rememberSaveable { mutableStateOf("") }

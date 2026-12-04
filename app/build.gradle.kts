@@ -73,6 +73,9 @@ dependencies {
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
 
+    // Deletes old downloads in the background (CleanupWorker).
+    implementation(libs.androidx.work.runtime)
+
     testImplementation(libs.junit)
     // Real XmlPullParser for JVM unit tests (android.jar only has stubs).
     testImplementation(libs.kxml2)

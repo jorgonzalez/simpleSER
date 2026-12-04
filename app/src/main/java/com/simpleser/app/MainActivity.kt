@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        CleanupWorker.schedule(this)
         val positions = Positions(this)
         setContent {
             SimpleSerTheme {
