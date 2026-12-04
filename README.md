@@ -1,7 +1,7 @@
 # simpleSER
 
 A small Android app for Cadena SER: the live stream and a few podcasts, nothing else. No
-accounts, no ads, no tracking.
+accounts, no tracking, and no ads of its own (the audio keeps SER's ads, untouched).
 
 **Unofficial:** simpleSER is not made by, affiliated with or endorsed by Cadena SER or
 PRISA. The audio, the podcast feeds and the SER name belong to them; the app only plays
