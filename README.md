@@ -10,11 +10,11 @@ accounts, no ads, no tracking.
 
 ## Download
 
-**[simpleSER-0.2.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.2.0.apk)**
+**[simpleSER-0.2.1.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.2.1.apk)**
 (Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
 in [releases/](releases/).
 
-SHA-256 of simpleSER-0.2.0.apk: `0258f22c3a0018adf164d49fa6b32870b8cc96c6bf8bc38d69dad72699349d3b`
+SHA-256 of simpleSER-0.2.1.apk: `cc5a738d0776f24b04e8c210cb43e455597552e5b8ce70edb7975d40b9a11f5f`
 
 ## Install
 
@@ -52,8 +52,8 @@ To update, install the newer APK the same way: your positions, downloads and set
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2.
 - Sort the programmes as you like (the arrows button in the top bar).
 - Background playback with notification, lock screen and headset controls.
-- The bottom of the screen shows the version, build number and commit; the end of Ajustes
-  also shows the licence and a link to this source code.
+- The bottom of the screen shows the version, build number and commit. "Acerca de", at the
+  end of Ajustes, also shows the licence and links to this source code.
 
 ## Build
 
