@@ -205,7 +205,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("simpleSer") },
+                title = { Text("simpleSER") },
                 actions = {
                     IconButton(onClick = { reordering = !reordering }) {
                         if (reordering) Icon(Icons.Filled.Check, "Hecho")
@@ -433,7 +433,7 @@ private fun DownloadButton(
 @Composable
 private fun VersionLine() {
     Text(
-        "simpleSer ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} (${BuildConfig.GIT_COMMIT})",
+        "simpleSER ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} (${BuildConfig.GIT_COMMIT})",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

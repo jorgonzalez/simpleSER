@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "simpleSer"
+rootProject.name = "simpleSER"
 include(":app")
