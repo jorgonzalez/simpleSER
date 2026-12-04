@@ -24,6 +24,13 @@ class DownloadsTest {
     }
 
     @Test
+    fun keepChoices() {
+        assertEquals(listOf(1, 3, 5, 7, 14, 30), Downloads.KEEP_DAYS)
+        assertFalse(Downloads.isExpired(0L, 30 * day - 1, keepDays = 30))
+        assertTrue(Downloads.isExpired(0L, 30 * day, keepDays = 30))
+    }
+
+    @Test
     fun defaultKeepIsOneOfTheChoices() {
         assertTrue(Downloads.DEFAULT_KEEP_DAYS in Downloads.KEEP_DAYS)
     }
