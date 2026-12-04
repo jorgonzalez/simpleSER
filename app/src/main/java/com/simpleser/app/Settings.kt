@@ -147,7 +147,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     }
 }
 
-/** "Acerca de", laid out as About in yolibro and yoreader: version, build, commit, licence; link to the source. */
+/** "Acerca de", laid out as About in yolibro and yoreader: version, build, commit, licence; link to the source; the unofficial-app note. */
 @Composable
 private fun About() {
     val context = LocalContext.current
@@ -167,6 +167,13 @@ private fun About() {
                 Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, Modifier.size(20.dp))
             },
             onClick = { openExternal(context, REPO_URL) },
+        )
+        Text(
+            "App no oficial, sin relación con Cadena SER ni PRISA. El audio, los podcasts " +
+                "y la marca SER son suyos.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         )
     }
 }
