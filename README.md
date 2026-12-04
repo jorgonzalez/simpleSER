@@ -1,4 +1,4 @@
-# simpleSer
+# simpleSER
 
 A small Android app for Cadena SER: the live stream and a few podcasts, nothing else.
 
@@ -43,7 +43,7 @@ There is no store release; you build the APK yourself and install it over USB.
    ```
 
    With more than one device connected, add `-s <serial>` after `adb` (see `adb devices`).
-5. Open **simpleSer** from the app drawer. Updating is the same command; your positions and
+5. Open **simpleSER** from the app drawer. Updating is the same command; your positions and
    settings are kept.
 
 ## Build

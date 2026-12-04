@@ -6,6 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- The app is now called simpleSER.
+
 ## 0.1.0 - 2026-12-03
 
 - Cadena SER live stream and podcasts from their public feeds, with "Solo programas
