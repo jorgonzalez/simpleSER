@@ -6,6 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- Fixed: a download deleted in the background while the app was open still showed as
+  downloaded (and counted in Ajustes) until the app was reopened.
 - Playback speeds are x1, x1,25, x1,50 and x2; x2,25 and x2,50 are gone (a saved one
   becomes x2).
 - Keep playing the same programme: in Ajustes, "Al terminar un episodio" can stop (as
