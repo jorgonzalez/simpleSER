@@ -87,8 +87,8 @@ class FeedParserTest {
     }
 
     @Test
-    fun defaultShowsAreTheOriginalSeven() {
-        assertEquals(7, Shows.catalog.count { it.defaultOn })
+    fun defaultShowsAndUniqueIds() {
+        assertEquals(8, Shows.catalog.count { it.defaultOn })
         assertEquals(Shows.catalog.size, Shows.catalog.map { it.id }.toSet().size)
     }
 }

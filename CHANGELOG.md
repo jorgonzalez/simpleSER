@@ -7,6 +7,8 @@ build records its commit id; both show at the bottom of the main screen.
 ## Unreleased
 
 - The app is now called simpleSER.
+- Added "Acontece que no es poco" to the programmes. Programmes that are on by default
+  in a new version are turned on for you too, without changing your other picks.
 - Fixed: downloads are no longer deleted when the app opens. They are kept for the
   days chosen in Ajustes and then deleted in the background.
 
