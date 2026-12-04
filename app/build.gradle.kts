@@ -6,7 +6,7 @@ plugins {
 
 // versionName is set by hand. The build number (versionCode) is the git commit count, so
 // every commit builds a higher number; the commit id says exactly what code a build is.
-val appVersionName = "0.2.0"
+val appVersionName = "0.2.1"
 
 fun git(vararg args: String): String? = try {
     providers.exec {

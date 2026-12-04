@@ -6,10 +6,12 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
-- The About section is in Spanish: "Acerca de", "Licencia GPL-3.0" and "Código fuente
-  en GitHub".
-- Ajustes ends with an About section, as in yolibro and yoreader: version, build,
-  commit and licence, and a link to the source code on GitHub.
+## 0.2.1 - 2026-12-04
+
+- Ajustes ends with an "Acerca de" section, laid out as in yolibro and yoreader: version,
+  build, commit and "Licencia GPL-3.0", and "Código fuente en GitHub", a link to the
+  source code.
+
 ## 0.2.0 - 2026-12-04
 
 - The app is now called simpleSER.
