@@ -6,6 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- Fixed: the options for "Al terminar un episodio" and for deleting downloads sat
+  unevenly on the left; they are now centred.
 - Fixed: the programme list in Ajustes pushed the other options far down. It is now a
   drop-down, closed until tapped, that says how many programmes are picked.
 - Fixed: a download deleted in the background while the app was open still showed as
