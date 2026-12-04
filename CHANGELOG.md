@@ -6,8 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
-- Ajustes ends with an About section: name, version, build, commit and licence, and a
-  link to the source code on GitHub.
+- Ajustes ends with an About section, as in yolibro and yoreader: version, build,
+  commit and licence, and a link to the source code on GitHub.
 ## 0.2.0 - 2026-12-04
 
 - The app is now called simpleSER.

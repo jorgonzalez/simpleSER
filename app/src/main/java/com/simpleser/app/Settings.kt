@@ -1,5 +1,9 @@
 package com.simpleser.app
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,10 +13,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Checkbox
@@ -33,9 +41,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -140,33 +147,73 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     }
 }
 
-/** A separator, then name, version, build, commit and licence, and a link to the source. */
+/** About, as in yolibro and yoreader: version, build, commit and licence; link to the source. */
 @Composable
 private fun About() {
-    val uriHandler = LocalUriHandler.current
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 24.dp)) {
-        HorizontalDivider()
-        Text(
-            "simpleSER ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} " +
-                "(${BuildConfig.GIT_COMMIT}) · Licencia GPL-3.0",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+    val context = LocalContext.current
+    Column {
+        HorizontalDivider(Modifier.padding(top = 8.dp))
+        SectionTitle("About")
+        OptionRow(
+            icon = { Icon(Icons.Default.Info, contentDescription = null) },
+            title = "simpleSER ${BuildConfig.VERSION_NAME}",
+            detail = "Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.GIT_COMMIT} · GPL-3.0 license",
         )
-        Text(
-            "Código fuente: github.com/jorgonzalez/simpleSER",
-            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-                .clickable { uriHandler.openUri(SOURCE_URL) }
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+        OptionRow(
+            icon = { Icon(Icons.Default.Code, contentDescription = null) },
+            title = "Source code on GitHub",
+            detail = REPO_URL.removePrefix("https://"),
+            trailing = {
+                Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, Modifier.size(20.dp))
+            },
+            onClick = { openExternal(context, REPO_URL) },
         )
     }
 }
 
-private const val SOURCE_URL = "https://github.com/jorgonzalez/simpleSER"
+const val REPO_URL = "https://github.com/jorgonzalez/simpleSER"
+
+/** An icon, a title and a detail line, optionally tappable (same as in yolibro and yoreader). */
+@Composable
+private fun OptionRow(
+    icon: @Composable () -> Unit,
+    title: String,
+    detail: String,
+    trailing: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        icon()
+        Column(
+            Modifier
+                .weight(1f)
+                .padding(start = 16.dp),
+        ) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        trailing?.invoke()
+    }
+}
+
+/** Opens [url] in the browser; does nothing if no app can open it. */
+private fun openExternal(context: Context, url: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    } catch (e: ActivityNotFoundException) {
+        // No browser or app can handle it; nothing useful to do.
+    }
+}
 
 /** "Programas" with how many are picked; tapping it opens or closes the list. */
 @Composable
@@ -192,8 +239,8 @@ private fun ProgrammesHeader(picked: Int, total: Int, open: Boolean, onClick: ()
 fun SectionTitle(text: String) {
     Text(
         text,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+        modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
     )
 }
