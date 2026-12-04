@@ -6,6 +6,8 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- "Borrar" is now "Eliminar" in the app ("Eliminar descargas después de", "¿Eliminar
+  la descarga?").
 - Downloads can also be kept for 30 days.
 - Fixed: the options for "Al terminar un episodio" and for deleting downloads sat
   unevenly on the left; they are now centred.
