@@ -105,7 +105,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                 )
             }
             item {
-                SectionTitle("Borrar descargas después de")
+                SectionTitle("Eliminar descargas después de")
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),

@@ -435,9 +435,9 @@ private fun DownloadButton(
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("¿Borrar la descarga?") },
+            title = { Text("¿Eliminar la descarga?") },
             text = { Text(title) },
-            confirmButton = { TextButton(onClick = { confirm = false; onDelete() }) { Text("Borrar") } },
+            confirmButton = { TextButton(onClick = { confirm = false; onDelete() }) { Text("Eliminar") } },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
         )
     }
