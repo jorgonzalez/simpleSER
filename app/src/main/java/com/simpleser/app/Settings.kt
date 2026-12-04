@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,6 +13,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -24,6 +27,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -39,6 +45,8 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     val keepDays by vm.keepDays.collectAsStateWithLifecycle()
     val downloads by vm.downloads.collectAsStateWithLifecycle()
     val continueMode by vm.continueMode.collectAsStateWithLifecycle()
+    // The programme list is long: closed until tapped.
+    var programmesOpen by rememberSaveable { mutableStateOf(false) }
     // The background cleanup may have deleted downloads since they were last read.
     LaunchedEffect(Unit) { vm.watchDownloads() }
 
@@ -53,8 +61,15 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
         },
     ) { padding ->
         LazyColumn(contentPadding = padding, modifier = Modifier.fillMaxWidth()) {
-            item { SectionTitle("Programas") }
-            items(all, key = { it.show.id }) { state ->
+            item {
+                ProgrammesHeader(
+                    picked = all.count { it.show.id in enabled },
+                    total = all.size,
+                    open = programmesOpen,
+                    onClick = { programmesOpen = !programmesOpen },
+                )
+            }
+            if (programmesOpen) items(all, key = { it.show.id }) { state ->
                 val on = state.show.id in enabled
                 Row(
                     Modifier.fillMaxWidth()
@@ -115,6 +130,26 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** "Programas" with how many are picked; tapping it opens or closes the list. */
+@Composable
+private fun ProgrammesHeader(picked: Int, total: Int, open: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            SectionTitle("Programas")
+            Text(
+                "$picked de $total elegidos",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, bottom = 8.dp),
+            )
+        }
+        Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (open) "Cerrar" else "Abrir")
     }
 }
 
