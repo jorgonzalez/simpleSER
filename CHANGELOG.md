@@ -6,6 +6,9 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
+  related to Cadena SER or PRISA.
+
 ## 0.2.1 - 2026-12-04
 
 - Ajustes ends with an "Acerca de" section, laid out as in yolibro and yoreader: version,

@@ -3,6 +3,10 @@
 A small Android app for Cadena SER: the live stream and a few podcasts, nothing else. No
 accounts, no ads, no tracking.
 
+**Unofficial:** simpleSER is not made by, affiliated with or endorsed by Cadena SER or
+PRISA. The audio, the podcast feeds and the SER name belong to them; the app only plays
+what they publish.
+
 <p>
   <img src="docs/screenshots/main-0.2.1.png" alt="Main screen: live card, programmes, an episode playing" width="270">
   <img src="docs/screenshots/settings-0.2.1.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, Acerca de" width="270">
@@ -69,8 +73,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk   # phone with USB debu
 The build number (`versionCode`) is the git commit count, so build from a git clone. To add
 a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt` (the id is
 the slug in `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
-
-Not affiliated with Cadena SER or PRISA. Audio and feeds belong to them.
 
 ## License
 
