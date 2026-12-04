@@ -6,6 +6,9 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- Keep playing the same programme: in Ajustes, "Al terminar un episodio" can stop (as
+  before), or go on to the next older or next newer episode of the same programme,
+  skipping finished ones and resuming where each was left.
 - The app is now called simpleSER.
 - Fixed: long episode titles were cut off. They now fit on one line that scrolls
   continuously, in the lists and in the player at the bottom.

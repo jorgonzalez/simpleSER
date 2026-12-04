@@ -14,6 +14,8 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
   programme is saved on the phone (a few dozen KB each), so without internet the app still
   shows it, with your downloaded episodes, and says it couldn't update.
 - Remembers where you left each episode; marks finished ones.
+- **Al terminar un episodio** (Ajustes): stop (default), or go on with the same programme,
+  to the next older or the next newer episode, skipping the ones already heard.
 - **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
   progress in a notification). Downloaded episodes play from the phone. Tap the done mark to
   delete one. Downloads are kept 1, 3, 5 (default), 7 or 14 days after they finish

@@ -155,21 +155,30 @@ private fun playLive(player: Player, ui: PlayerUi) {
     player.play()
 }
 
+/**
+ * Plays [episode] from where it was left. Depending on [mode], the rest of the programme's
+ * [shown] list follows in a queue, so the player goes on to the next episode by itself.
+ */
 private fun playEpisode(
     player: Player,
     ui: PlayerUi,
     positions: Positions,
     episode: Episode,
     state: ShowState,
+    shown: List<Episode>,
+    mode: ContinueMode,
     speed: Float,
-    download: DownloadStatus?,
+    downloads: Map<String, DownloadStatus>,
 ) {
     if (ui.currentId == episode.id && ui.error == null) {
         if (player.playWhenReady) player.pause() else player.play()
         return
     }
-    val file = (download as? DownloadStatus.Done)?.file
-    player.setMediaItem(episode.toMediaItem(state.show, state.feed?.imageUrl, file), positions.get(episode.id))
+    val queue = playQueue(shown, episode.id, mode, positions::isDone).ifEmpty { listOf(episode) }
+    val items = queue.map {
+        it.toMediaItem(state.show, state.feed?.imageUrl, (downloads[it.id] as? DownloadStatus.Done)?.file)
+    }
+    player.setMediaItems(items, 0, positions.get(episode.id))
     player.setPlaybackSpeed(speed)
     player.prepare()
     player.play()
@@ -183,6 +192,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     val speed by vm.speed.collectAsStateWithLifecycle()
     val downloads by vm.downloads.collectAsStateWithLifecycle()
     val offline by vm.offline.collectAsStateWithLifecycle()
+    val continueMode by vm.continueMode.collectAsStateWithLifecycle()
     val ui = rememberPlayerUi(player)
     // Every time the app comes to the screen, update the feeds if there is internet.
     LifecycleStartEffect(vm) {
@@ -273,7 +283,9 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                             onDownload = { vm.download(episode, state.show) },
                             onDeleteDownload = { vm.deleteDownload(episode.id) },
                         ) {
-                            player?.let { playEpisode(it, ui, positions, episode, state, speed, download) }
+                            player?.let {
+                                playEpisode(it, ui, positions, episode, state, episodes, continueMode, speed, downloads)
+                            }
                         }
                     }
                 }
