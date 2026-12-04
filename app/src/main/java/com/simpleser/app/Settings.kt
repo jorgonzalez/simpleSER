@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -132,9 +135,38 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
+            item { About() }
         }
     }
 }
+
+/** A separator, then name, version, build, commit and licence, and a link to the source. */
+@Composable
+private fun About() {
+    val uriHandler = LocalUriHandler.current
+    Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 24.dp)) {
+        HorizontalDivider()
+        Text(
+            "simpleSER ${BuildConfig.VERSION_NAME} · build ${BuildConfig.VERSION_CODE} " +
+                "(${BuildConfig.GIT_COMMIT}) · Licencia GPL-3.0",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+        )
+        Text(
+            "Código fuente: github.com/jorgonzalez/simpleSER",
+            style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+                .clickable { uriHandler.openUri(SOURCE_URL) }
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+    }
+}
+
+private const val SOURCE_URL = "https://github.com/jorgonzalez/simpleSER"
 
 /** "Programas" with how many are picked; tapping it opens or closes the list. */
 @Composable
