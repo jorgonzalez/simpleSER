@@ -52,7 +52,8 @@ To update, install the newer APK the same way: your positions, downloads and set
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2.
 - Sort the programmes as you like (the arrows button in the top bar).
 - Background playback with notification, lock screen and headset controls.
-- The bottom of the screen shows the version, build number and commit.
+- The bottom of the screen shows the version, build number and commit; the end of Ajustes
+  also shows the licence and a link to this source code.
 
 ## Build
 
