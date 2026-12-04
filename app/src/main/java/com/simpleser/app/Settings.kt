@@ -37,6 +37,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     val enabled by vm.enabled.collectAsStateWithLifecycle()
     val keepDays by vm.keepDays.collectAsStateWithLifecycle()
     val downloads by vm.downloads.collectAsStateWithLifecycle()
+    val continueMode by vm.continueMode.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -61,6 +62,27 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     Checkbox(checked = on, onCheckedChange = { vm.setEnabled(state.show.id, it) })
                     Text(state.show.title)
                 }
+            }
+            item {
+                SectionTitle("Al terminar un episodio")
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                ) {
+                    ContinueMode.entries.forEach { mode ->
+                        FilterChip(
+                            selected = mode == continueMode,
+                            onClick = { vm.setContinueMode(mode) },
+                            label = { Text(mode.label) },
+                        )
+                    }
+                }
+                Text(
+                    "Sigue con el mismo programa, saltando los episodios ya escuchados.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
             }
             item {
                 SectionTitle("Borrar descargas después de")

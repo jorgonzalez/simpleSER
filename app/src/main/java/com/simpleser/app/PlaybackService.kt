@@ -57,8 +57,18 @@ class PlaybackService : MediaSessionService() {
                 if (isPlaying) handler.postDelayed(saver, SAVE_EVERY_MS) else savePosition()
             }
 
-            // Tell the download cleanup which episode not to delete.
+            private var currentId: String? = null
+
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                // Went on to the next episode in the queue by itself: the last one is finished,
+                // and the new one starts where it was left.
+                if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+                    currentId?.let(positions::markDone)
+                    val saved = mediaItem?.mediaId?.let(positions::get) ?: 0L
+                    if (saved > 0) player.seekTo(saved)
+                }
+                currentId = mediaItem?.mediaId
+                // Tell the download cleanup which episode not to delete.
                 downloads.playing = mediaItem?.mediaId
             }
 

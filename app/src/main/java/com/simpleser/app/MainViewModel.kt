@@ -56,6 +56,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _fullOnly = MutableStateFlow(settings.getBoolean(KEY_FULL_ONLY, true))
     val fullOnly: StateFlow<Boolean> = _fullOnly
 
+    /** What to play when an episode ends. */
+    private val _continueMode = MutableStateFlow(ContinueMode.fromKey(settings.getString(KEY_CONTINUE, null)))
+    val continueMode: StateFlow<ContinueMode> = _continueMode
+
+    fun setContinueMode(mode: ContinueMode) {
+        _continueMode.value = mode
+        settings.edit().putString(KEY_CONTINUE, mode.key).apply()
+    }
+
     /** Playback speed for podcasts (live radio always plays at 1x). */
     private val _speed = MutableStateFlow(settings.getFloat(KEY_SPEED, 1f))
     val speed: StateFlow<Float> = _speed
@@ -238,6 +247,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         const val KEY_SPEED = "speed"
         const val KEY_SHOWS = "shows"
         const val KEY_SEEN = "seenShows"
+        const val KEY_CONTINUE = "continue"
     }
 }
 
