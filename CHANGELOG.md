@@ -6,27 +6,28 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
-- "Borrar" is now "Eliminar" in the app ("Eliminar descargas después de", "¿Eliminar
-  la descarga?").
-- Downloads can also be kept for 30 days.
-- Fixed: the options for "Al terminar un episodio" and for deleting downloads sat
-  unevenly on the left; they are now centred.
-- Fixed: the programme list in Ajustes pushed the other options far down. It is now a
-  drop-down, closed until tapped, that says how many programmes are picked.
-- Fixed: a download deleted in the background while the app was open still showed as
-  downloaded (and counted in Ajustes) until the app was reopened.
-- Playback speeds are x1, x1,25, x1,50 and x2; x2,25 and x2,50 are gone (a saved one
-  becomes x2).
+## 0.2.0 - 2026-12-04
+
+- The app is now called simpleSER.
 - Keep playing the same programme: in Ajustes, "Al terminar un episodio" can stop (as
   before), or go on to the next older or next newer episode of the same programme,
   skipping finished ones and resuming where each was left.
-- The app is now called simpleSER.
-- Fixed: long episode titles were cut off. They now fit on one line that scrolls
-  continuously, in the lists and in the player at the bottom.
 - Added "Acontece que no es poco" to the programmes. Programmes that are on by default
   in a new version are turned on for you too, without changing your other picks.
+- Downloads can also be kept for 30 days.
 - Fixed: downloads are no longer deleted when the app opens. They are kept for the
   days chosen in Ajustes and then deleted in the background.
+- Fixed: a download deleted in the background while the app was open still showed as
+  downloaded (and counted in Ajustes) until the app was reopened.
+- Fixed: long episode titles were cut off. They now fit on one line that scrolls
+  continuously, in the lists and in the player at the bottom.
+- Fixed: the programme list in Ajustes pushed the other options far down. It is now a
+  drop-down, closed until tapped, that says how many programmes are picked.
+- Fixed: the options in Ajustes sat unevenly on the left; they are now centred.
+- "Borrar" is now "Eliminar" in the app ("Eliminar descargas después de", "¿Eliminar
+  la descarga?").
+- Playback speeds are x1, x1,25, x1,50 and x2; x2,25 and x2,50 are gone (a saved one
+  becomes x2).
 
 ## 0.1.0 - 2026-12-03
 

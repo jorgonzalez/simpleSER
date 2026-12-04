@@ -5,6 +5,8 @@ local.properties
 build/
 captures/
 *.apk
+# ...except published releases
+!releases/*.apk
 *.aab
 .DS_Store
 .kotlin/
