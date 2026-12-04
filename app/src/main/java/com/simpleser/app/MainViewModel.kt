@@ -66,7 +66,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Playback speed for podcasts (live radio always plays at 1x). */
-    private val _speed = MutableStateFlow(settings.getFloat(KEY_SPEED, 1f))
+    private val _speed = MutableStateFlow(offeredSpeed(settings.getFloat(KEY_SPEED, 1f)))
     val speed: StateFlow<Float> = _speed
 
     private val downloadsStore = Downloads(app)

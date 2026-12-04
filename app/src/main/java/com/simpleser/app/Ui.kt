@@ -541,10 +541,13 @@ private fun Hint(text: String) {
 
 private val DATE = SimpleDateFormat("EEE d MMM", Locale.forLanguageTag("es-ES"))
 
-private val SPEEDS = listOf(1f, 1.25f, 1.5f, 2f, 2.25f, 2.5f)
+val SPEEDS = listOf(1f, 1.25f, 1.5f, 2f)
 
 /** The next speed in [SPEEDS], back to 1x after the last. */
 fun nextSpeed(current: Float): Float = SPEEDS.firstOrNull { it > current + 0.01f } ?: SPEEDS.first()
+
+/** A saved speed that is no longer offered (x2,25, x2,50) becomes the fastest one left. */
+fun offeredSpeed(saved: Float): Float = SPEEDS.lastOrNull { it <= saved + 0.01f } ?: SPEEDS.first()
 
 /** "x1", "x1,25", "x1,50", "x2". */
 fun formatSpeed(speed: Float): String =
