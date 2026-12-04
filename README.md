@@ -4,8 +4,8 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
 accounts, no ads, no tracking.
 
 <p>
-  <img src="docs/screenshots/main.png" alt="Main screen: live card, programmes, an episode playing" width="270">
-  <img src="docs/screenshots/settings.png" alt="Ajustes: programmes, what to play next, how long to keep downloads" width="270">
+  <img src="docs/screenshots/main-0.2.1.png" alt="Main screen: live card, programmes, an episode playing" width="270">
+  <img src="docs/screenshots/settings-0.2.1.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, Acerca de" width="270">
 </p>
 
 ## Download
