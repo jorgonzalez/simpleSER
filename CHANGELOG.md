@@ -7,6 +7,8 @@ build records its commit id; both show at the bottom of the main screen.
 ## Unreleased
 
 - The app is now called simpleSER.
+- Fixed: long episode titles were cut off. They now fit on one line that scrolls
+  continuously, in the lists and in the player at the bottom.
 - Added "Acontece que no es poco" to the programmes. Programmes that are on by default
   in a new version are turned on for you too, without changing your other picks.
 - Fixed: downloads are no longer deleted when the app opens. They are kept for the

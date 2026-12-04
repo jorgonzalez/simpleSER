@@ -1,5 +1,6 @@
 package com.simpleser.app
 
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -376,10 +377,8 @@ private fun EpisodeRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(
+            ScrollingText(
                 episode.title,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
                 color = if (current) Yellow else Color.Unspecified,
                 fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
             )
@@ -462,7 +461,7 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(ui.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                ScrollingText(ui.title, fontWeight = FontWeight.SemiBold)
                 Text(
                     ui.error ?: ui.artist,
                     maxLines = 1,
@@ -489,6 +488,22 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
             }
         }
     }
+}
+
+/** One line of text that scrolls continuously when it is too long to fit, so it can be read. */
+@Composable
+private fun ScrollingText(
+    text: String,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight = FontWeight.Normal,
+) {
+    Text(
+        text,
+        maxLines = 1,
+        color = color,
+        fontWeight = fontWeight,
+        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+    )
 }
 
 @Composable
