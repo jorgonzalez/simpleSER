@@ -1,0 +1,19 @@
+# Changelog
+
+Versions are `major.minor.patch`, set in `app/build.gradle.kts` (`appVersionName`).
+The build number (Android `versionCode`) is the number of git commits, and every
+build records its commit id; both show at the bottom of the main screen.
+
+## Unreleased
+
+## 0.1.0 - 2026-12-03
+
+- Cadena SER live stream and podcasts from their public feeds, with "Solo programas
+  completos" to keep whole programmes and hours.
+- Ajustes: pick the programmes to show from a catalog of SER shows.
+- Download episodes for offline listening; downloads are deleted after 1, 3, 5, 7 or
+  14 days.
+- The lists update each time the app opens with internet, and the last list of each
+  programme is kept for offline use.
+- Remembers where you left each episode, marks finished ones, playback speed button,
+  sortable shows, background playback with lock screen and headset controls.

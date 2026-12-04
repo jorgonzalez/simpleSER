@@ -54,3 +54,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Not affiliated with Cadena SER or PRISA. Audio and feeds belong to them.
+
+What's in each version: [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE).
