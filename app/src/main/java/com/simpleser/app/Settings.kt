@@ -147,21 +147,21 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     }
 }
 
-/** About, as in yolibro and yoreader: version, build, commit and licence; link to the source. */
+/** "Acerca de", laid out as About in yolibro and yoreader: version, build, commit, licence; link to the source. */
 @Composable
 private fun About() {
     val context = LocalContext.current
     Column {
         HorizontalDivider(Modifier.padding(top = 8.dp))
-        SectionTitle("About")
+        SectionTitle("Acerca de")
         OptionRow(
             icon = { Icon(Icons.Default.Info, contentDescription = null) },
             title = "simpleSER ${BuildConfig.VERSION_NAME}",
-            detail = "Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.GIT_COMMIT} · GPL-3.0 license",
+            detail = "Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.GIT_COMMIT} · Licencia GPL-3.0",
         )
         OptionRow(
             icon = { Icon(Icons.Default.Code, contentDescription = null) },
-            title = "Source code on GitHub",
+            title = "Código fuente en GitHub",
             detail = REPO_URL.removePrefix("https://"),
             trailing = {
                 Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, Modifier.size(20.dp))
