@@ -18,7 +18,7 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
   to the next older or the next newer episode, skipping the ones already heard.
 - **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
   progress in a notification). Downloaded episodes play from the phone. Tap the done mark to
-  delete one. Downloads are kept 1, 3, 5 (default), 7 or 14 days after they finish
+  delete one. Downloads are kept 1, 3, 5 (default), 7, 14 or 30 days after they finish
   (Ajustes) and then deleted in the background, whether the app is open or not. Without downloads, nothing is
   stored: episodes stream.
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2.
