@@ -149,7 +149,7 @@ class Downloads(context: Context) {
         private const val PLAYING = "playing"
 
         /** How long downloads are kept, in days: the choices in the settings. */
-        val KEEP_DAYS = listOf(1, 3, 5, 7, 14)
+        val KEEP_DAYS = listOf(1, 3, 5, 7, 14, 30)
         const val DEFAULT_KEEP_DAYS = 5
         /** The key of the chosen days in the "settings" SharedPreferences. */
         const val KEY_KEEP_DAYS = "keepDays"

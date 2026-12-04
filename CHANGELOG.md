@@ -6,6 +6,7 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- Downloads can also be kept for 30 days.
 - Fixed: the options for "Al terminar un episodio" and for deleting downloads sat
   unevenly on the left; they are now centred.
 - Fixed: the programme list in Ajustes pushed the other options far down. It is now a
