@@ -22,6 +22,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +39,8 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
     val keepDays by vm.keepDays.collectAsStateWithLifecycle()
     val downloads by vm.downloads.collectAsStateWithLifecycle()
     val continueMode by vm.continueMode.collectAsStateWithLifecycle()
+    // The background cleanup may have deleted downloads since they were last read.
+    LaunchedEffect(Unit) { vm.watchDownloads() }
 
     Scaffold(
         topBar = {

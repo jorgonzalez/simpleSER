@@ -71,6 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import kotlinx.coroutines.delay
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -176,7 +177,9 @@ private fun playEpisode(
     }
     val queue = playQueue(shown, episode.id, mode, positions::isDone).ifEmpty { listOf(episode) }
     val items = queue.map {
-        it.toMediaItem(state.show, state.feed?.imageUrl, (downloads[it.id] as? DownloadStatus.Done)?.file)
+        // A file deleted since the list was read: stream it instead.
+        val file = (downloads[it.id] as? DownloadStatus.Done)?.file?.takeIf(File::exists)
+        it.toMediaItem(state.show, state.feed?.imageUrl, file)
     }
     player.setMediaItems(items, 0, positions.get(episode.id))
     player.setPlaybackSpeed(speed)
@@ -204,6 +207,8 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
     var expanded by rememberSaveable { mutableStateOf("") }
     var reordering by rememberSaveable { mutableStateOf(false) }
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
+    // Re-read downloads when a programme opens: the background cleanup may have deleted some.
+    LaunchedEffect(expanded) { vm.watchDownloads() }
 
     if (settingsOpen) {
         SettingsScreen(vm) { settingsOpen = false }
