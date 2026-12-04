@@ -4,7 +4,8 @@ A small Android app for Cadena SER: the live stream and a few podcasts, nothing 
 
 - **En directo**: one tap plays the Cadena SER live stream (Triton Digital MP3).
 - **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (hourly bulletins),
-  Todo Concostrina, Cualquier tiempo pasado fue anterior and Sastre y Maldonado, from their public RSS feeds.
+  Todo Concostrina (both of Nieves Concostrina's programmes together), Acontece que no es poco,
+  Cualquier tiempo pasado fue anterior and Sastre y Maldonado, from their public RSS feeds.
   "Solo programas completos" hides the short sections and keeps whole programmes / hours.
 - **Ajustes** (the gear in the top bar): tick which programmes to show. Besides the ones above,
   the catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro,

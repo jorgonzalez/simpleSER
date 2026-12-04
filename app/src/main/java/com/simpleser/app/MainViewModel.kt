@@ -181,11 +181,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return saved.mapNotNull(byId::get) + Shows.catalog.filter { it.id !in saved }
     }
 
-    /** The user's picked shows, or the default ones if they never changed them. */
+    /**
+     * The user's picked shows, or the default ones if they never changed them. Shows added
+     * to the catalog since the last start are turned on if they are [Show.defaultOn].
+     */
     private fun savedEnabled(): Set<String> {
-        val known = Shows.catalog.map { it.id }.toSet()
-        return settings.getString(KEY_SHOWS, null)?.split(",")?.filter { it in known }?.toSet()
-            ?: Shows.catalog.filter { it.defaultOn }.map { it.id }.toSet()
+        val catalog = Shows.catalog.map { it.id }
+        val defaults = Shows.catalog.filter { it.defaultOn }.map { it.id }.toSet()
+        val saved = settings.getString(KEY_SHOWS, null)?.split(",")
+        val seen = settings.getString(KEY_SEEN, null)?.split(",")?.toSet()
+        settings.edit().putString(KEY_SEEN, catalog.joinToString(",")).apply()
+        return enabledShows(catalog, defaults, saved, seen)
     }
 
     fun setFullOnly(value: Boolean) {
@@ -231,5 +237,29 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         const val KEY_ORDER = "order"
         const val KEY_SPEED = "speed"
         const val KEY_SHOWS = "shows"
+        const val KEY_SEEN = "seenShows"
     }
 }
+
+/**
+ * Which shows to list. [saved]: the user's picks (null if never changed). [seen]: the catalog
+ * ids at the last start (null before this was recorded: then every saved or default show
+ * counts as seen). New default shows are added to the user's picks.
+ */
+fun enabledShows(
+    catalog: List<String>,
+    defaults: Set<String>,
+    saved: List<String>?,
+    seen: Set<String>?,
+): Set<String> {
+    if (saved == null) return defaults
+    val picked = saved.filter { it in catalog }.toSet()
+    val known = seen ?: (picked + defaults.filter { it in KNOWN_BEFORE_SEEN })
+    return picked + defaults.filter { it !in known }
+}
+
+/** The default shows that existed before "seenShows" was recorded. */
+private val KNOWN_BEFORE_SEEN = setOf(
+    "hoy_por_hoy", "la_ventana", "hora_25", "boletines",
+    "cualquier_tiempo_pasado_fue_anterior", "todo_concostrina", "sastre_y_maldonado",
+)

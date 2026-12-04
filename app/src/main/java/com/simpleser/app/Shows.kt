@@ -42,8 +42,12 @@ object Shows {
         ),
         // Hourly news bulletins: "Las noticias de la SER, 07:00 (03/12/2026)".
         Show("boletines", "Las noticias de la SER", maxEpisodes = 5),
-        // The ids of these two are swapped on SER's side; the titles are right.
+        // Nieves Concostrina. SER's ids don't match the titles: the feed
+        // "cualquier_tiempo_pasado_fue_anterior" is "Todo Concostrina", her two programmes
+        // mixed (Acontece que no es poco + Cualquier tiempo pasado fue anterior), and
+        // "todo_concostrina" is "Cualquier tiempo pasado fue anterior" alone.
         Show("cualquier_tiempo_pasado_fue_anterior", "Todo Concostrina"),
+        Show("acontece_que_no_es_poco", "Acontece que no es poco"),
         Show("todo_concostrina", "Cualquier tiempo pasado fue anterior"),
         Show("sastre_y_maldonado", "Sastre y Maldonado"),
 
