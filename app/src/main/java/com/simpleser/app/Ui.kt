@@ -285,7 +285,7 @@ fun MainScreen(vm: MainViewModel, player: Player?, positions: Positions) {
                     items(episodes, key = { state.show.id + "/" + it.id }) { episode ->
                         val download = downloads[episode.id]
                         EpisodeRow(
-                            episode, ui, positions, download,
+                            episode, state.show.title, ui, positions, download,
                             onDownload = { vm.download(episode, state.show) },
                             onDeleteDownload = { vm.deleteDownload(episode.id) },
                         ) {
@@ -360,6 +360,7 @@ private fun ShowHeader(
 @Composable
 private fun EpisodeRow(
     episode: Episode,
+    showTitle: String,
     ui: PlayerUi,
     positions: Positions,
     download: DownloadStatus?,
@@ -396,7 +397,7 @@ private fun EpisodeRow(
     ) {
         Column(Modifier.weight(1f)) {
             ScrollingText(
-                episode.title,
+                shortTitle(episode.title, showTitle),
                 color = if (current) Yellow else Color.Unspecified,
                 fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
             )
@@ -479,7 +480,7 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                ScrollingText(ui.title, fontWeight = FontWeight.SemiBold)
+                ScrollingText(shortTitle(ui.title, ui.artist), fontWeight = FontWeight.SemiBold)
                 Text(
                     ui.error ?: ui.artist,
                     maxLines = 1,
