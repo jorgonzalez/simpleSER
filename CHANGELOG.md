@@ -8,6 +8,7 @@ build records its commit id; both show at the bottom of the main screen.
 
 - When the next episode starts by itself ("Al terminar un episodio"), there is a 2-second
   pause between the two.
+- The forward button skips 15 seconds, like the back button, instead of 30.
 
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.
