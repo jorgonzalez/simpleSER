@@ -16,7 +16,8 @@ import com.google.common.util.concurrent.ListenableFuture
 
 /**
  * Plays in the background, with the media notification, lock screen and headset
- * buttons provided by Media3. Saves the position of episodes every few seconds.
+ * buttons provided by Media3. Saves the position of episodes every few seconds, and pauses
+ * 2 seconds between two episodes played one after the other.
  */
 class PlaybackService : MediaSessionService() {
 
@@ -24,6 +25,14 @@ class PlaybackService : MediaSessionService() {
     private lateinit var positions: Positions
     private lateinit var downloads: Downloads
     private val handler = Handler(Looper.getMainLooper())
+
+    /** Starts the next episode after the short pause between two episodes, if still pending. */
+    private var resumeAfterGap: Runnable? = null
+
+    private fun cancelGap() {
+        resumeAfterGap?.let(handler::removeCallbacks)
+        resumeAfterGap = null
+    }
 
     private val saver = object : Runnable {
         override fun run() {
@@ -62,14 +71,29 @@ class PlaybackService : MediaSessionService() {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 // Went on to the next episode in the queue by itself: the last one is finished,
                 // and the new one starts where it was left.
+                // A short pause between the two, so one doesn't run straight into the other.
                 if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
                     currentId?.let(positions::markDone)
                     val saved = mediaItem?.mediaId?.let(positions::get) ?: 0L
                     if (saved > 0) player.seekTo(saved)
+                    cancelGap()
+                    player.pause()
+                    val id = mediaItem?.mediaId
+                    resumeAfterGap = Runnable {
+                        resumeAfterGap = null
+                        if (player.currentMediaItem?.mediaId == id) player.play()
+                    }.also { handler.postDelayed(it, GAP_MS) }
+                } else {
+                    cancelGap() // the user picked something else
                 }
                 currentId = mediaItem?.mediaId
                 // Tell the download cleanup which episode not to delete.
                 downloads.playing = mediaItem?.mediaId
+            }
+
+            // The user pressed play during the pause: nothing left to wait for.
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (playWhenReady) cancelGap()
             }
 
             override fun onPlaybackStateChanged(state: Int) {
@@ -122,6 +146,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onDestroy() {
         handler.removeCallbacks(saver)
+        cancelGap()
         savePosition()
         downloads.playing = null
         session?.run {
@@ -134,5 +159,8 @@ class PlaybackService : MediaSessionService() {
 
     private companion object {
         const val SAVE_EVERY_MS = 5_000L
+
+        /** The pause between two episodes played one after the other. */
+        const val GAP_MS = 2_000L
     }
 }
