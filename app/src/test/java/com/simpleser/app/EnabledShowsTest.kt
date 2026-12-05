@@ -17,7 +17,21 @@ class EnabledShowsTest {
         // Picked before Acontece existed: dropped Hoy por Hoy, added El Larguero.
         val saved = listOf("la_ventana", "hora_25", "el_larguero")
         val result = enabledShows(catalog, defaults, saved, seen = null)
-        assertEquals(setOf("la_ventana", "hora_25", "el_larguero", "acontece_que_no_es_poco"), result)
+        assertEquals(
+            setOf("la_ventana", "hora_25", "el_larguero", "acontece_que_no_es_poco", "sofa_sonoro", "a_las_bravas"),
+            result,
+        )
+    }
+
+    @Test
+    fun programmesAddedLaterAreTurnedOnOnce() {
+        // Saw the whole catalog before Sofá Sonoro and A las bravas existed, and turned some off.
+        val seen = catalog.toSet() - setOf("sofa_sonoro", "a_las_bravas")
+        val saved = listOf("hoy_por_hoy", "nadie_sabe_nada")
+        assertEquals(
+            setOf("hoy_por_hoy", "nadie_sabe_nada", "sofa_sonoro", "a_las_bravas"),
+            enabledShows(catalog, defaults, saved, seen),
+        )
     }
 
     @Test

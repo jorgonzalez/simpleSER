@@ -34,7 +34,8 @@ To update, install the newer APK the same way: your positions, downloads and set
 - **En directo**: one tap plays the Cadena SER live stream.
 - **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (the last 5 hourly
   bulletins), Todo Concostrina (both of Nieves Concostrina's programmes together), Acontece
-  que no es poco, Cualquier tiempo pasado fue anterior and Sastre y Maldonado, from their
+  que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá Sonoro and
+  A las bravas, from their
   public RSS feeds. "Solo programas completos" hides the short sections and keeps whole
   programmes or hours.
 - **Ajustes** (the gear in the top bar):

@@ -14,6 +14,7 @@ build records its commit id; both show at the bottom of the main screen.
   ("Nadie Sabe Nada | 14x13 | …" shows as "14x13 | …").
 - A programme added to the app (like Acontece que no es poco) no longer disappears from the
   list at the second start, for users who had already picked their programmes.
+- New programmes, shown by default: Sofá Sonoro and A las bravas.
 
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.
