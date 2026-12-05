@@ -82,3 +82,17 @@ object Shows {
         ),
     )
 }
+
+/**
+ * [title] as shown in the app: without the programme's name at its start when a "|" follows
+ * it ("Nadie Sabe Nada | 14x13 | Silbidos" → "14x13 | Silbidos"), because the programme's
+ * name is already shown above (list) or below (player). Only that first "|" goes. Any other
+ * title, or one that would end up empty, is left as it is. Downloads, the notification and
+ * the lock screen keep the full title.
+ */
+fun shortTitle(title: String, showTitle: String): String {
+    if (showTitle.isEmpty() || !title.startsWith(showTitle, ignoreCase = true)) return title
+    val rest = title.substring(showTitle.length).trimStart()
+    if (!rest.startsWith("|")) return title
+    return rest.substring(1).trim().ifEmpty { title }
+}
