@@ -50,6 +50,8 @@ object Shows {
         Show("acontece_que_no_es_poco", "Acontece que no es poco"),
         Show("todo_concostrina", "Cualquier tiempo pasado fue anterior"),
         Show("sastre_y_maldonado", "Sastre y Maldonado"),
+        Show("sofa_sonoro", "Sofá Sonoro"),
+        Show("a_las_bravas", "A las bravas"),
 
         // Off until the user turns them on in the settings.
         Show(
