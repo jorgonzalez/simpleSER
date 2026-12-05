@@ -1,8 +1,9 @@
 # Changelog
 
-Versions are `major.minor.patch`, set in `app/build.gradle.kts` (`appVersionName`).
-The build number (Android `versionCode`) is the number of git commits, and every
-build records its commit id; both show at the bottom of the main screen.
+Versions are `major.minor.patch`, set in `app/build.gradle.kts` (`versionName`). The
+build number (Android `versionCode`) is set with it: major × 10000 + minor × 100 + patch
+(0.3.0 is 300); until 0.2.1 it was the number of git commits. Every build records its
+commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
@@ -15,7 +16,8 @@ build records its commit id; both show at the bottom of the main screen.
 - A programme added to the app (like Acontece que no es poco) no longer disappears from the
   list at the second start, for users who had already picked their programmes.
 - New programmes, shown by default: Sofá Sonoro and A las bravas.
-
+- The build number is now set with the version (0.3.0 is build 300) instead of counting git
+  commits, as F-Droid needs.
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.
 
