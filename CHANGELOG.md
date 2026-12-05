@@ -6,6 +6,9 @@ build records its commit id; both show at the bottom of the main screen.
 
 ## Unreleased
 
+- When the next episode starts by itself ("Al terminar un episodio"), there is a 2-second
+  pause between the two.
+
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.
 
