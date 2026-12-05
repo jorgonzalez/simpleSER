@@ -72,7 +72,8 @@ or 21); `./gradlew` finds Android Studio's JDK by itself.
 adb install -r app/build/outputs/apk/debug/app-debug.apk   # phone with USB debugging on
 ```
 
-The build number (`versionCode`) is the git commit count, so build from a git clone. To add
+The version and build number are set by hand in `app/build.gradle.kts` (`versionName`, and
+`versionCode` = major × 10000 + minor × 100 + patch); the commit id comes from git. To add
 a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt` (the id is
 the slug in `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
 

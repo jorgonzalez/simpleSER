@@ -4,9 +4,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// versionName is set by hand. The build number (versionCode) is the git commit count, so
-// every commit builds a higher number; the commit id says exactly what code a build is.
-val appVersionName = "0.2.1"
+// The version is set by hand in defaultConfig, as plain literals (F-Droid reads them from
+// this file): versionName "major.minor.patch" and versionCode = major * 10000 + minor * 100
+// + patch (0.3.0 -> 300). The commit id says exactly what code a build is.
 
 fun git(vararg args: String): String? = try {
     providers.exec {
@@ -17,7 +17,6 @@ fun git(vararg args: String): String? = try {
     null
 }
 
-val gitCommitCount = git("rev-list", "--count", "HEAD")?.toIntOrNull() ?: 1
 val gitCommit = (git("rev-parse", "--short", "HEAD") ?: "unknown") +
     if (git("status", "--porcelain") != null) "-dirty" else ""
 
@@ -29,8 +28,8 @@ android {
         applicationId = "com.simpleser.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = gitCommitCount
-        versionName = appVersionName
+        versionCode = 201
+        versionName = "0.2.1"
         buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
     }
 
