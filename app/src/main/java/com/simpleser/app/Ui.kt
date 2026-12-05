@@ -66,6 +66,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
@@ -488,7 +489,7 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
             }
             if (!ui.isLive) {
                 TextButton(onClick = onSpeedClick) { Text(formatSpeed(ui.speed)) }
-                IconButton(onClick = player::seekBack) { Icon(Icons.Filled.Replay, "Atrás 15 s") }
+                IconButton(onClick = player::seekBack) { SkipIcon(forward = false, "Atrás 15 s") }
             }
             IconButton(onClick = {
                 when {
@@ -501,16 +502,34 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
                 PlayPauseIcon(playing = ui.isPlaying, buffering = ui.isBuffering, size = 32)
             }
             if (!ui.isLive) {
-                IconButton(onClick = player::seekForward) {
-                    // Material has no "forward 15" icon: the rewind arrow, mirrored.
-                    Icon(Icons.Filled.Replay, "Adelante 15 s", Modifier.scale(scaleX = -1f, scaleY = 1f))
-                }
+                IconButton(onClick = player::seekForward) { SkipIcon(forward = true, "Adelante 15 s") }
             }
         }
     }
 }
 
 /** One line of text that scrolls continuously when it is too long to fit, so it can be read. */
+/**
+ * The circular arrow with "15" inside, like Material's Replay10 and Forward30 (there is no
+ * 15 version). [forward] mirrors the arrow, not the number.
+ */
+@Composable
+private fun SkipIcon(forward: Boolean, description: String) {
+    Box(contentAlignment = Alignment.Center) {
+        Icon(
+            Icons.Filled.Replay, description,
+            if (forward) Modifier.scale(scaleX = -1f, scaleY = 1f) else Modifier,
+        )
+        Text(
+            "15",
+            fontSize = 7.sp,
+            lineHeight = 7.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 3.dp),
+        )
+    }
+}
+
 @Composable
 private fun ScrollingText(
     text: String,
