@@ -21,6 +21,15 @@ class EnabledShowsTest {
     }
 
     @Test
+    fun aNewShowTurnedOnStaysOnAtTheNextStart() {
+        // What savedEnabled does: the result is saved, and the whole catalog is now seen.
+        val seen = catalog.toSet() - "acontece_que_no_es_poco"
+        val first = enabledShows(catalog, defaults, listOf("hoy_por_hoy"), seen)
+        assertEquals(setOf("hoy_por_hoy", "acontece_que_no_es_poco"), first)
+        assertEquals(first, enabledShows(catalog, defaults, first.toList(), catalog.toSet()))
+    }
+
+    @Test
     fun aSeenShowTurnedOffStaysOff() {
         val saved = listOf("la_ventana")
         assertEquals(setOf("la_ventana"), enabledShows(catalog, defaults, saved, seen = catalog.toSet()))
