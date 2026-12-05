@@ -18,7 +18,7 @@ what they publish.
 (Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
 in [releases/](releases/).
 
-SHA-256 of simpleSER-0.3.0.apk: `cc5a738d0776f24b04e8c210cb43e455597552e5b8ce70edb7975d40b9a11f5f`
+SHA-256 of simpleSER-0.3.0.apk: `7ec40bf5054d777196cd0a06b41e7686312c7038829c7f50017d70342f98b180`
 
 ## Install
 
