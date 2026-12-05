@@ -12,6 +12,8 @@ build records its commit id; both show at the bottom of the main screen.
 - Episode titles that start with the programme's name and a "|" are shown without them, in
   the list and the player, since the programme's name is already there
   ("Nadie Sabe Nada | 14x13 | …" shows as "14x13 | …").
+- A programme added to the app (like Acontece que no es poco) no longer disappears from the
+  list at the second start, for users who had already picked their programmes.
 
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.

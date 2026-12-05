@@ -199,8 +199,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val defaults = Shows.catalog.filter { it.defaultOn }.map { it.id }.toSet()
         val saved = settings.getString(KEY_SHOWS, null)?.split(",")
         val seen = settings.getString(KEY_SEEN, null)?.split(",")?.toSet()
-        settings.edit().putString(KEY_SEEN, catalog.joinToString(",")).apply()
-        return enabledShows(catalog, defaults, saved, seen)
+        val enabled = enabledShows(catalog, defaults, saved, seen)
+        settings.edit().apply {
+            putString(KEY_SEEN, catalog.joinToString(","))
+            // Save the shows turned on just now too: from now on they count as seen, and
+            // only the saved list keeps them on at the next start.
+            if (saved != null) putString(KEY_SHOWS, enabled.joinToString(","))
+        }.apply()
+        return enabled
     }
 
     fun setFullOnly(value: Boolean) {
