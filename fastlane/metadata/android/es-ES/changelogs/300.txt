@@ -1,0 +1,6 @@
+- Nuevos programas: Sofá Sonoro y A las bravas.
+- Pausa de 2 segundos cuando el siguiente episodio empieza solo.
+- Adelantar salta 15 segundos, como retroceder; los dos botones muestran "15".
+- Los títulos ya no repiten el nombre del programa.
+- Los programas recién añadidos ya no desaparecen tras el segundo arranque.
+- "Acerca de" indica que la app no es oficial.

@@ -7,6 +7,8 @@ commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-05
+
 - When the next episode starts by itself ("Al terminar un episodio"), there is a 2-second
   pause between the two.
 - The forward button skips 15 seconds, like the back button, instead of 30.

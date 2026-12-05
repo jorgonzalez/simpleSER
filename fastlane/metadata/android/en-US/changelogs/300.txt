@@ -1,0 +1,6 @@
+- New programmes: Sofá Sonoro and A las bravas.
+- 2-second pause when the next episode starts by itself.
+- Forward skips 15 seconds, like back; both buttons show "15".
+- Titles no longer repeat the programme's name.
+- Newly added programmes no longer vanish after the second start.
+- "Acerca de" says the app is unofficial.
