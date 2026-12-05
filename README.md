@@ -8,17 +8,17 @@ PRISA. The audio, the podcast feeds and the SER name belong to them; the app onl
 what they publish.
 
 <p>
-  <img src="docs/screenshots/main-0.2.1.png" alt="Main screen: live card, programmes, an episode playing" width="270">
-  <img src="docs/screenshots/settings-0.2.1.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, Acerca de" width="270">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-main-0.3.0.png" alt="Main screen: live card, programmes, an episode playing" width="270">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-settings-0.3.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, Acerca de" width="270">
 </p>
 
 ## Download
 
-**[simpleSER-0.2.1.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.2.1.apk)**
+**[simpleSER-0.3.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.3.0.apk)**
 (Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
 in [releases/](releases/).
 
-SHA-256 of simpleSER-0.2.1.apk: `cc5a738d0776f24b04e8c210cb43e455597552e5b8ce70edb7975d40b9a11f5f`
+SHA-256 of simpleSER-0.3.0.apk: `7ec40bf5054d777196cd0a06b41e7686312c7038829c7f50017d70342f98b180`
 
 ## Install
 
@@ -35,12 +35,12 @@ To update, install the newer APK the same way: your positions, downloads and set
 - **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (the last 5 hourly
   bulletins), Todo Concostrina (both of Nieves Concostrina's programmes together), Acontece
   que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá Sonoro and
-  A las bravas, from their
-  public RSS feeds. "Solo programas completos" hides the short sections and keeps whole
-  programmes or hours.
+  A las bravas, from their public RSS feeds. "Solo programas completos" hides the short
+  sections and keeps whole programmes or hours. Titles that start with the programme's name
+  and a "|" are shown without them, since the name is already there.
 - **Ajustes** (the gear in the top bar):
-  - **Programas** (a drop-down): tick which programmes to show. Besides the ones above, the catalog has El Larguero,
-    A vivir que son dos días, Carrusel Deportivo, El Faro, Nadie Sabe Nada, Punto de fuga,
+  - **Programas** (a drop-down): tick which programmes to show. Besides the ones above, the
+    catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro, Nadie Sabe Nada, Punto de fuga,
     La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default);
   - **Al terminar un episodio**: stop (default), or go on with the same programme, to the
     next older or the next newer episode, skipping the ones already heard, with a 2-second
@@ -55,7 +55,8 @@ To update, install the newer APK the same way: your positions, downloads and set
   downloads) and says it couldn't update.
 - Remembers where you left each episode and marks finished ones.
 - Long titles scroll so they can be read.
-- Playback speed button for podcasts: x1, x1,25, x1,50, x2.
+- Playback speed button for podcasts: x1, x1,25, x1,50, x2. Back and forward buttons skip
+  15 seconds.
 - Sort the programmes as you like (the arrows button in the top bar).
 - Background playback with notification, lock screen and headset controls.
 - The bottom of the screen shows the version, build number and commit. "Acerca de", at the
