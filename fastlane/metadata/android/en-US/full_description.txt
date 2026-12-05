@@ -1,0 +1,13 @@
+<p>simpleSER is a small, unofficial app to listen to Cadena SER, the Spanish radio station: the live stream and a short list of its podcasts, nothing else. No accounts, no tracking, and no ads of its own (the audio keeps SER's ads, untouched).</p>
+
+<ul>
+<li><b>En directo</b>: one tap plays the live stream.</li>
+<li><b>Podcasts</b> from SER's public feeds: Hoy por Hoy, La Ventana, Hora 25, the hourly news, Todo Concostrina, Acontece que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá Sonoro and A las bravas, plus nine more to turn on in the settings. "Solo programas completos" hides the short sections.</li>
+<li>Remembers where you left each episode and marks finished ones.</li>
+<li>Can go on with the next episode of the same programme, older or newer, with a short pause in between.</li>
+<li>Downloads for offline listening, deleted after the days you choose (1 to 30).</li>
+<li>The lists update every time the app opens; without internet it shows the last ones.</li>
+<li>Playback speed (x1 to x2), 15-second skips, background playback with notification, lock screen and headset controls.</li>
+</ul>
+
+<p>simpleSER is not made by, affiliated with or endorsed by Cadena SER or PRISA. The audio, the podcast feeds and the SER name belong to them; the app only plays what they publish.</p>

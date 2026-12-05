@@ -18,6 +18,8 @@ commit id; version, build and commit show at the bottom of the main screen.
 - New programmes, shown by default: Sofá Sonoro and A las bravas.
 - The build number is now set with the version (0.3.0 is build 300) instead of counting git
   commits, as F-Droid needs.
+- The store listing (title, descriptions, changelogs, screenshots) is in
+  `fastlane/metadata/android/`, in English and Spanish, for F-Droid.
 - "Acerca de" and the top of the README say that simpleSER is an unofficial app, not
   related to Cadena SER or PRISA.
 
