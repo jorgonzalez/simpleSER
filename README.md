@@ -72,6 +72,9 @@ or 21); `./gradlew` finds Android Studio's JDK by itself.
 adb install -r app/build/outputs/apk/debug/app-debug.apk   # phone with USB debugging on
 ```
 
+The app's store listing (title, descriptions, changelogs, screenshots) is in
+`fastlane/metadata/android/`, in English and Spanish, in the layout F-Droid reads.
+
 The version and build number are set by hand in `app/build.gradle.kts` (`versionName`, and
 `versionCode` = major × 10000 + minor × 100 + patch); the commit id comes from git. To add
 a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt` (the id is
