@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
@@ -62,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -501,7 +501,10 @@ private fun MiniPlayer(ui: PlayerUi, player: Player, onSpeedClick: () -> Unit) {
                 PlayPauseIcon(playing = ui.isPlaying, buffering = ui.isBuffering, size = 32)
             }
             if (!ui.isLive) {
-                IconButton(onClick = player::seekForward) { Icon(Icons.Filled.Forward30, "Adelante 30 s") }
+                IconButton(onClick = player::seekForward) {
+                    // Material has no "forward 15" icon: the rewind arrow, mirrored.
+                    Icon(Icons.Filled.Replay, "Adelante 15 s", Modifier.scale(scaleX = -1f, scaleY = 1f))
+                }
             }
         }
     }

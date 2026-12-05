@@ -57,7 +57,7 @@ class PlaybackService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true) // pause when headphones are unplugged
             .setWakeMode(C.WAKE_MODE_NETWORK)
             .setSeekBackIncrementMs(15_000)
-            .setSeekForwardIncrementMs(30_000)
+            .setSeekForwardIncrementMs(15_000)
             .build()
 
         player.addListener(object : Player.Listener {
