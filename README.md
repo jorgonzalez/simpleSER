@@ -8,8 +8,8 @@ PRISA. The audio, the podcast feeds and the SER name belong to them; the app onl
 what they publish.
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-main-0.4.0.png" alt="Main screen: live card, programmes, an episode playing" width="270">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-settings-0.4.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, downloads folder, Acerca de" width="270">
+  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/1-main-0.4.0.png" alt="Main screen: live card, programmes, an episode playing" width="270">
+  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/2-settings-0.4.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, downloads folder, Acerca de" width="270">
 </p>
 
 ## Download
@@ -82,7 +82,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk   # phone with USB debu
 ```
 
 The app's store listing (title, descriptions, changelogs, screenshots) is in
-`fastlane/metadata/android/`, in English and Spanish, in the layout F-Droid reads.
+`fastlane/metadata/android/es-ES/`, in Spanish, in the layout F-Droid reads.
 
 The version and build number are set by hand in `app/build.gradle.kts` (`versionName`, and
 `versionCode` = major × 10000 + minor × 100 + patch); the commit id comes from git. To add
