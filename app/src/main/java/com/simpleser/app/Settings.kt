@@ -107,7 +107,8 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     }
                 }
                 Text(
-                    "Sigue con el mismo programa, saltando los episodios ya escuchados.",
+                    "Sigue con el mismo programa, saltando los episodios ya escuchados (salvo si vuelves " +
+                        "a escuchar uno ya terminado).",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
