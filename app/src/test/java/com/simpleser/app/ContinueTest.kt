@@ -19,8 +19,17 @@ class ContinueTest {
     fun newerGoesUpTheList() = assertEquals(listOf("e3", "e4", "e5"), queue("e3", ContinueMode.NEWER))
 
     @Test
-    fun skipsFinishedOnesButNotTheChosenOne() =
-        assertEquals(listOf("e3", "e1"), queue("e3", ContinueMode.OLDER, done = setOf("e3", "e2")))
+    fun skipsFinishedOnes() =
+        assertEquals(listOf("e3", "e1"), queue("e3", ContinueMode.OLDER, done = setOf("e4", "e2")))
+
+    // Listening again to a finished episode: the finished ones after it play too, otherwise
+    // playback stops after one episode when the user heard the whole run before.
+    @Test
+    fun listeningAgainKeepsFinishedOnes() {
+        val done = setOf("e5", "e4", "e3", "e2", "e1")
+        assertEquals(listOf("e3", "e2", "e1"), queue("e3", ContinueMode.OLDER, done))
+        assertEquals(listOf("e3", "e4", "e5"), queue("e3", ContinueMode.NEWER, done))
+    }
 
     @Test
     fun atTheEndThereIsNothingMore() {

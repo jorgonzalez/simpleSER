@@ -7,6 +7,10 @@ commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
+- Listening again to a finished episode with "Al terminar un episodio" on, the next
+  episodes play too, even if they were finished before. Until now playback stopped after
+  that one episode.
+
 ## 0.3.0 - 2026-12-05
 
 - When the next episode starts by itself ("Al terminar un episodio"), there is a 2-second

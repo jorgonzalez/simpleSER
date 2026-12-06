@@ -43,8 +43,9 @@ To update, install the newer APK the same way: your positions, downloads and set
     catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro, Nadie Sabe Nada, Punto de fuga,
     La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default);
   - **Al terminar un episodio**: stop (default), or go on with the same programme, to the
-    next older or the next newer episode, skipping the ones already heard, with a 2-second
-    pause in between;
+    next older or the next newer episode, skipping the ones already heard (unless the one
+    you start was heard too: then you are listening again and none are skipped), with a
+    2-second pause in between;
   - **Eliminar descargas después de**: 1, 3, 5 (default), 7, 14 or 30 days.
 - **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
   progress in a notification); downloaded episodes play from the phone. Tap the yellow mark
