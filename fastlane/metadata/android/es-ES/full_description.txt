@@ -5,7 +5,7 @@
 <li><b>Podcasts</b> de los feeds públicos de la SER: Hoy por Hoy, La Ventana, Hora 25, los boletines horarios, Todo Concostrina, Acontece que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá Sonoro y A las bravas, y nueve más que se pueden activar en los ajustes. "Solo programas completos" oculta las secciones cortas.</li>
 <li>Recuerda dónde dejaste cada episodio y marca los terminados; una pulsación larga lo marca como escuchado o no escuchado, o comparte el enlace directo a su audio.</li>
 <li>Puede seguir con el siguiente episodio del mismo programa, más antiguo o más reciente, con una breve pausa entre ambos.</li>
-<li>Descargas para escuchar sin conexión, que se eliminan tras los días que elijas (de 1 a 30).</li>
+<li>Descargas para escuchar sin conexión, que se eliminan tras los días que elijas (de 1 a 30) y aparecen también en la app Archivos de Android.</li>
 <li>Las listas se actualizan cada vez que abres la app; sin internet muestra las últimas.</li>
 <li>Velocidad de reproducción (x1 a x2), saltos de 15 segundos, reproducción en segundo plano con notificación, pantalla de bloqueo y controles de auriculares.</li>
 </ul>

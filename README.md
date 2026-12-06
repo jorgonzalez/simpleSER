@@ -46,7 +46,10 @@ To update, install the newer APK the same way: your positions, downloads and set
     next older or the next newer episode, skipping the ones already heard (unless the one
     you start was heard too: then you are listening again and none are skipped), with a
     2-second pause in between;
-  - **Eliminar descargas después de**: 1, 3, 5 (default), 7, 14 or 30 days.
+  - **Eliminar descargas después de**: 1, 3, 5 (default), 7, 14 or 30 days;
+  - **Abrir carpeta de descargas**: opens the downloaded episodes in Android's Files app,
+    where the app appears as a "simpleSER" location (files named after the episode), to
+    play them with another app, share or delete them.
 - **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
   progress in a notification); downloaded episodes play from the phone. Tap the yellow mark
   to delete one. They are deleted in the background once the chosen days have passed,
