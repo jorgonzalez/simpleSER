@@ -13,9 +13,10 @@ enum class ContinueMode(val key: String, val label: String) {
 
 /**
  * The episodes to play, starting with [startId], then the rest of the same programme in
- * the [mode]'s direction. [episodes] is the list as shown (newest first); finished ones
- * after the first are skipped. With [ContinueMode.OFF], or if [startId] isn't in the list,
- * just that episode.
+ * the [mode]'s direction. [episodes] is the list as shown (newest first). Finished ones
+ * after the first are skipped, unless [startId] is finished itself: then the user is
+ * listening again, and the rest follows as well, finished or not. With [ContinueMode.OFF]
+ * just that episode; if [startId] isn't in the list, nothing.
  */
 fun playQueue(
     episodes: List<Episode>,
@@ -31,5 +32,6 @@ fun playQueue(
         ContinueMode.OLDER -> episodes.drop(index + 1)
         ContinueMode.NEWER -> episodes.take(index).reversed()
     }
+    if (isDone(start.id)) return listOf(start) + next
     return listOf(start) + next.filterNot { isDone(it.id) }
 }
