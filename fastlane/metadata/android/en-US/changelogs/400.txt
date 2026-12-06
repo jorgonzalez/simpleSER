@@ -1,0 +1,4 @@
+- Fixed: listening again to a finished episode, playback stopped after it instead of going on to the next one.
+- Long-press an episode (or tap its check mark) to mark it as heard or not heard.
+- "Compartir enlace" shares the direct link to an episode's audio.
+- "Abrir carpeta de descargas" in the settings shows the downloads in the Files app.
