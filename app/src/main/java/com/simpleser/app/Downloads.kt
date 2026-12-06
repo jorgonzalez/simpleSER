@@ -23,8 +23,9 @@ sealed interface DownloadStatus {
  * [cleanUp] (run by [CleanupWorker]) or the user deletes it.
  *
  * SharedPreferences "downloads": `dm:<episodeId>` = DownloadManager id while running or
- * failed, `at:<episodeId>` = when a finished download completed, and `playing` = the episode
- * in the player, which [cleanUp] spares. Call from a background thread.
+ * failed, `at:<episodeId>` = when a finished download completed, `title:<episodeId>` = the
+ * episode's title (for [EpisodesProvider]), and `playing` = the episode in the player, which
+ * [cleanUp] spares. Call from a background thread.
  */
 class Downloads(context: Context) {
     private val app = context.applicationContext
@@ -40,7 +41,7 @@ class Downloads(context: Context) {
             .setMimeType("audio/mpeg")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
             .setDestinationInExternalFilesDir(app, DIR, partName(episode.id))
-        prefs.edit().putLong(DM + episode.id, dm.enqueue(request)).apply()
+        prefs.edit().putLong(DM + episode.id, dm.enqueue(request)).putString(TITLE + episode.id, episode.title).apply()
     }
 
     /** Cancels a running download or deletes a finished one. */
@@ -61,7 +62,7 @@ class Downloads(context: Context) {
             val id = k.removePrefix(AT)
             val file = finalFile(id)
             if (file?.exists() == true) result[id] = DownloadStatus.Done(file, v)
-            else prefs.edit().remove(k).apply() // deleted from outside the app
+            else prefs.edit().remove(k).remove(TITLE + id).apply() // deleted from outside the app
         }
 
         // Running or failed ones: DownloadManager's.
@@ -98,6 +99,11 @@ class Downloads(context: Context) {
         byDmId.values.filter { it !in seen }.forEach(::forget)
         return result
     }
+
+    /** Episode titles by file name ([fileName]), for the downloads that saved one. */
+    fun titlesByFile(): Map<String, String> = prefs.all.mapNotNull { (k, v) ->
+        if (k.startsWith(TITLE) && v is String) fileName(k.removePrefix(TITLE)) to v else null
+    }.toMap()
 
     /**
      * Deletes finished downloads older than [keepDays], except the one in the player, and
@@ -137,15 +143,17 @@ class Downloads(context: Context) {
             File(d, fileName(episodeId)).delete()
             File(d, partName(episodeId)).delete()
         }
-        prefs.edit().remove(DM + episodeId).remove(AT + episodeId).apply()
+        prefs.edit().remove(DM + episodeId).remove(AT + episodeId).remove(TITLE + episodeId).apply()
     }
 
     private fun finalFile(episodeId: String): File? = dir?.let { File(it, fileName(episodeId)) }
 
     companion object {
-        private const val DIR = "episodes"
+        /** The folder in the app's external files, also shown by [EpisodesProvider]. */
+        const val DIR = "episodes"
         private const val DM = "dm:"
         private const val AT = "at:"
+        private const val TITLE = "title:"
         private const val PLAYING = "playing"
 
         /** How long downloads are kept, in days: the choices in the settings. */

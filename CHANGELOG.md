@@ -7,6 +7,8 @@ commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
+- "Abrir carpeta de descargas" in the settings opens the downloaded episodes in Android's
+  Files app, where simpleSER now appears as a location; files show the episode's title.
 - "Compartir enlace" in the long-press menu of an episode shares its title and the direct
   link to its MP3, to send it with Signal or any other app.
 - Long-press an episode (or tap its check mark) to mark it as heard or not heard. One

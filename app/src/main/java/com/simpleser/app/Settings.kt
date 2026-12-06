@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -141,6 +142,15 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+                val context = LocalContext.current
+                var noFilesApp by rememberSaveable { mutableStateOf(false) }
+                OptionRow(
+                    icon = { Icon(Icons.Filled.FolderOpen, contentDescription = null) },
+                    title = "Abrir carpeta de descargas",
+                    detail = if (noFilesApp) "No hay ninguna app de archivos que pueda abrirla."
+                    else "En la app Archivos, como «simpleSER».",
+                    onClick = { noFilesApp = !EpisodesProvider.open(context) },
                 )
             }
             item { About() }
