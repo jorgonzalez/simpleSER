@@ -19,4 +19,9 @@ class Positions(context: Context) {
         if (id == Shows.LIVE_ID) return
         prefs.edit().remove("pos:$id").putBoolean("done:$id", true).apply()
     }
+
+    /** Forgets that [id] was finished, so it plays from the start and the queue doesn't skip it. */
+    fun markNotDone(id: String) {
+        prefs.edit().remove("pos:$id").remove("done:$id").apply()
+    }
 }

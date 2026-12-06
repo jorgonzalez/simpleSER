@@ -1,7 +1,9 @@
 package com.simpleser.app
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -61,6 +65,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -357,6 +363,7 @@ private fun ShowHeader(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EpisodeRow(
     episode: Episode,
@@ -369,9 +376,11 @@ private fun EpisodeRow(
     onClick: () -> Unit,
 ) {
     val current = ui.currentId == episode.id
-    // Re-read the saved position when this row's playback state changes.
-    val saved = remember(episode.id, current, ui.isPlaying) { positions.get(episode.id) }
-    val done = remember(episode.id, current, ui.isPlaying) { positions.isDone(episode.id) }
+    // Re-read the saved position when this row's playback state changes; the menu changes them too.
+    var saved by remember(episode.id, current, ui.isPlaying) { mutableLongStateOf(positions.get(episode.id)) }
+    var done by remember(episode.id, current, ui.isPlaying) { mutableStateOf(positions.isDone(episode.id)) }
+    var menuOpen by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
     val position = if (current) ui.position else saved
     val details = listOfNotNull(
         episode.published?.let { DATE.format(Date(it)) },
@@ -391,23 +400,63 @@ private fun EpisodeRow(
         },
     ).joinToString(" · ")
 
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            ScrollingText(
-                shortTitle(episode.title, showTitle),
-                color = if (current) Yellow else Color.Unspecified,
-                fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
-            )
-            Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // Long press (or a tap on the "escuchado" mark): a menu to mark it as heard or not.
+    Box {
+        Row(
+            Modifier.fillMaxWidth()
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = {
+                        if (!current) {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            menuOpen = true
+                        }
+                    },
+                    onLongClickLabel = "Más opciones",
+                )
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                ScrollingText(
+                    shortTitle(episode.title, showTitle),
+                    color = if (current) Yellow else Color.Unspecified,
+                    fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
+                )
+                Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            DownloadButton(episode.title, download, onDownload, onDeleteDownload)
+            if (done && !current) {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Filled.CheckCircle, "Escuchado", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                PlayPauseIcon(playing = current && ui.isPlaying, buffering = current && ui.isBuffering, size = 28)
+            }
         }
-        DownloadButton(episode.title, download, onDownload, onDeleteDownload)
-        if (done && !current) {
-            Icon(Icons.Filled.CheckCircle, "Escuchado", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            PlayPauseIcon(playing = current && ui.isPlaying, buffering = current && ui.isBuffering, size = 28)
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            // The episode in the player keeps saving its position, so it can't be marked heard.
+            if (done && !current) {
+                DropdownMenuItem(
+                    text = { Text("Marcar como no escuchado") },
+                    onClick = {
+                        positions.markNotDone(episode.id)
+                        done = false
+                        saved = 0L
+                        menuOpen = false
+                    },
+                )
+            } else if (!current) {
+                DropdownMenuItem(
+                    text = { Text("Marcar como escuchado") },
+                    onClick = {
+                        positions.markDone(episode.id)
+                        done = true
+                        saved = 0L
+                        menuOpen = false
+                    },
+                )
+            }
         }
     }
 }
