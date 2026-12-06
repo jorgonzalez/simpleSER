@@ -1,94 +1,100 @@
 # simpleSER
 
-A small Android app for Cadena SER: the live stream and a few podcasts, nothing else. No
-accounts, no tracking, and no ads of its own (the audio keeps SER's ads, untouched).
+Una pequeña app de Android para la Cadena SER: el directo y unos cuantos podcasts, nada
+más. Sin cuentas, sin seguimiento y sin anuncios propios (el audio mantiene los anuncios de
+la SER, tal cual).
 
-**Unofficial:** simpleSER is not made by, affiliated with or endorsed by Cadena SER or
-PRISA. The audio, the podcast feeds and the SER name belong to them; the app only plays
-what they publish.
+**No oficial:** simpleSER no está hecha por la Cadena SER ni por PRISA, ni tiene relación
+con ellas ni su respaldo. El audio, los feeds de los podcasts y la marca SER son suyos; la
+app solo reproduce lo que publican.
 
 <p>
-  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/1-main-0.4.0.png" alt="Main screen: live card, programmes, an episode playing" width="270">
-  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/2-settings-0.4.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, downloads folder, Acerca de" width="270">
+  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/1-main-0.4.0.png" alt="Pantalla principal: directo, programas y un episodio sonando" width="270">
+  <img src="fastlane/metadata/android/es-ES/images/phoneScreenshots/2-settings-0.4.0.png" alt="Ajustes: programas, qué suena después, cuánto se guardan las descargas, carpeta de descargas, Acerca de" width="270">
 </p>
 
-## Download
+## Descarga
 
 **[simpleSER-0.4.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.4.0.apk)**
-(Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
-in [releases/](releases/).
+(Android 8.0 o posterior). Qué trae cada versión: [CHANGELOG.md](CHANGELOG.md). Todas las
+versiones están en [releases/](releases/).
 
-SHA-256 of simpleSER-0.4.0.apk: `efd9e46cd0bce02ace3a3bf157c38af4b514ecf4cecc0f0e174137b8256ecee2`
+SHA-256 de simpleSER-0.4.0.apk: `efd9e46cd0bce02ace3a3bf157c38af4b514ecf4cecc0f0e174137b8256ecee2`
 
-## Install
+## Instalación
 
-1. Download the APK above on the phone (or copy it there).
-2. Open it. Android asks to allow installing apps from that source (the browser or file
-   manager): allow it, go back and tap **Install**.
-3. Open **simpleSER** from the app drawer.
+1. Descarga el APK de arriba en el móvil (o cópialo allí).
+2. Ábrelo. Android pide permiso para instalar apps de ese origen (el navegador o el gestor
+   de archivos): permítelo, vuelve atrás y toca **Instalar**.
+3. Abre **simpleSER** desde el cajón de aplicaciones.
 
-To update, install the newer APK the same way: your positions, downloads and settings are kept.
+Para actualizar, instala el APK nuevo de la misma forma: se conservan las posiciones, las
+descargas y los ajustes.
 
-## What it does
+## Qué hace
 
-- **En directo**: one tap plays the Cadena SER live stream.
-- **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (the last 5 hourly
-  bulletins), Todo Concostrina (both of Nieves Concostrina's programmes together), Acontece
-  que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá Sonoro and
-  A las bravas, from their public RSS feeds. "Solo programas completos" hides the short
-  sections and keeps whole programmes or hours. Titles that start with the programme's name
-  and a "|" are shown without them, since the name is already there.
-- **Ajustes** (the gear in the top bar):
-  - **Programas** (a drop-down): tick which programmes to show. Besides the ones above, the
-    catalog has El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro, Nadie Sabe Nada, Punto de fuga,
-    La Hora Extra, Hoy por Hoy Madrid and Matinal SER (off by default);
-  - **Al terminar un episodio**: stop (default), or go on with the same programme, to the
-    next older or the next newer episode, skipping the ones already heard (unless the one
-    you start was heard too: then you are listening again and none are skipped), with a
-    2-second pause in between;
-  - **Eliminar descargas después de**: 1, 3, 5 (default), 7, 14 or 30 days;
-  - **Abrir carpeta de descargas**: opens the downloaded episodes in Android's Files app,
-    where the app appears as a "simpleSER" location (files named after the episode), to
-    play them with another app, share or delete them.
-- **Downloads**: the arrow on an episode downloads it for offline listening (Android shows the
-  progress in a notification); downloaded episodes play from the phone. Tap the yellow mark
-  to delete one. They are deleted in the background once the chosen days have passed,
-  whether the app is open or not. Without downloads nothing is stored: episodes stream.
-- The lists update every time the app is opened, if there is internet. The last list of each
-  programme is kept on the phone, so without internet the app still shows it (with your
-  downloads) and says it couldn't update.
-- **Compartir enlace**: long-press an episode to share its title and the direct link to its
-  MP3 (with Signal, email…); the link plays in any browser.
-- Remembers where you left each episode and marks finished ones. Long-press an episode (or
-  tap its check mark) to mark it as heard or not heard; one marked not heard starts from the
-  beginning and is no longer skipped by "Al terminar un episodio".
-- Long titles scroll so they can be read.
-- Playback speed button for podcasts: x1, x1,25, x1,50, x2. Back and forward buttons skip
-  15 seconds.
-- Sort the programmes as you like (the arrows button in the top bar).
-- Background playback with notification, lock screen and headset controls.
-- The bottom of the screen shows the version, build number and commit. "Acerca de", at the
-  end of Ajustes, also shows the licence and links to this source code.
+- **En directo**: un toque y suena la emisión en directo de la Cadena SER.
+- **Podcasts**: Hoy por Hoy, La Ventana, Hora 25, Las noticias de la SER (los 5 últimos
+  boletines horarios), Todo Concostrina (los dos programas de Nieves Concostrina juntos),
+  Acontece que no es poco, Cualquier tiempo pasado fue anterior, Sastre y Maldonado, Sofá
+  Sonoro y A las bravas, de sus feeds RSS públicos. "Solo programas completos" oculta las
+  secciones cortas y deja los programas u horas enteros. Los títulos que empiezan por el
+  nombre del programa y una "|" se muestran sin ellos, porque el nombre ya aparece.
+- **Ajustes** (la rueda de la barra superior):
+  - **Programas** (desplegable): marca qué programas mostrar. Además de los de arriba, el
+    catálogo tiene El Larguero, A vivir que son dos días, Carrusel Deportivo, El Faro, Nadie
+    Sabe Nada, Punto de fuga, La Hora Extra, Hoy por Hoy Madrid y Matinal SER (desactivados
+    de entrada);
+  - **Al terminar un episodio**: parar (por defecto), o seguir con el mismo programa, con el
+    siguiente más antiguo o el siguiente más reciente, saltando los ya escuchados (salvo si
+    el que empiezas también estaba escuchado: entonces lo vuelves a escuchar y no se salta
+    ninguno), con una pausa de 2 segundos entre ambos;
+  - **Eliminar descargas después de**: 1, 3, 5 (por defecto), 7, 14 o 30 días;
+  - **Abrir carpeta de descargas**: abre los episodios descargados en la app Archivos de
+    Android, donde la app aparece como una ubicación "simpleSER" (los archivos llevan el
+    nombre del episodio), para reproducirlos con otra app, compartirlos o eliminarlos.
+- **Descargas**: la flecha de un episodio lo descarga para escucharlo sin conexión (Android
+  muestra el progreso en una notificación); los episodios descargados suenan desde el
+  móvil. Toca la marca amarilla para eliminar uno. Se eliminan en segundo plano cuando
+  pasan los días elegidos, esté la app abierta o no. Sin descargas no se guarda nada: los
+  episodios se reproducen en streaming.
+- Las listas se actualizan cada vez que se abre la app, si hay internet. La última lista de
+  cada programa se guarda en el móvil, así que sin internet la app la sigue mostrando (con
+  tus descargas) y avisa de que no ha podido actualizar.
+- **Compartir enlace**: mantén pulsado un episodio para compartir su título y el enlace
+  directo a su MP3 (por Signal, correo…); el enlace se reproduce en cualquier navegador.
+- Recuerda dónde dejaste cada episodio y marca los terminados. Mantén pulsado un episodio (o
+  toca su marca) para marcarlo como escuchado o no escuchado; uno marcado como no escuchado
+  empieza desde el principio y "Al terminar un episodio" ya no lo salta.
+- Los títulos largos se desplazan para poder leerlos.
+- Botón de velocidad para los podcasts: x1, x1,25, x1,50, x2. Los botones de atrás y adelante
+  saltan 15 segundos.
+- Ordena los programas a tu gusto (el botón de flechas de la barra superior).
+- Reproducción en segundo plano con notificación, pantalla de bloqueo y controles de
+  auriculares.
+- La parte de abajo de la pantalla muestra la versión, el número de build y el commit.
+  "Acerca de", al final de Ajustes, muestra también la licencia y enlaza a este código
+  fuente.
 
-## Build
+## Compilar
 
-For developers. Requirements: Android Studio (it brings the Android SDK, `adb` and a JDK 17
-or 21); `./gradlew` finds Android Studio's JDK by itself.
+Para desarrolladores. Requisitos: Android Studio (trae el SDK de Android, `adb` y un JDK 17
+o 21); `./gradlew` encuentra solo el JDK de Android Studio.
 
 ```sh
-./gradlew :app:testDebugUnitTest     # unit tests
+./gradlew :app:testDebugUnitTest     # tests unitarios
 ./gradlew :app:assembleDebug         # app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/debug/app-debug.apk   # phone with USB debugging on
+adb install -r app/build/outputs/apk/debug/app-debug.apk   # móvil con depuración USB activada
 ```
 
-The app's store listing (title, descriptions, changelogs, screenshots) is in
-`fastlane/metadata/android/es-ES/`, in Spanish, in the layout F-Droid reads.
+La ficha de la tienda (título, descripciones, novedades, capturas) está en
+`fastlane/metadata/android/es-ES/`, en español, con la estructura que lee F-Droid.
 
-The version and build number are set by hand in `app/build.gradle.kts` (`versionName`, and
-`versionCode` = major × 10000 + minor × 100 + patch); the commit id comes from git. To add
-a programme to the catalog, edit `app/src/main/java/com/simpleser/app/Shows.kt` (the id is
-the slug in `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
+La versión y el número de build se fijan a mano en `app/build.gradle.kts` (`versionName`, y
+`versionCode` = mayor × 10000 + menor × 100 + parche); el id del commit sale de git. Para
+añadir un programa al catálogo, edita `app/src/main/java/com/simpleser/app/Shows.kt` (el id
+es el slug de `https://fapi-top.prisasd.com/podcast/playser/<id>/itunestfp/podcast.xml`).
 
-## License
+## Licencia
 
-GPL-3.0, see [LICENSE](LICENSE).
+GPL-3.0, ver [LICENSE](LICENSE).
