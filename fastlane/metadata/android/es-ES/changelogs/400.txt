@@ -1,0 +1,4 @@
+- Corregido: al volver a escuchar un episodio terminado, la reproducción se paraba en vez de seguir con el siguiente.
+- Pulsación larga en un episodio (o toque en su marca) para marcarlo como escuchado o no escuchado.
+- "Compartir enlace" comparte el enlace directo al audio de un episodio.
+- "Abrir carpeta de descargas" en los ajustes muestra las descargas en la app Archivos.

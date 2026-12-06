@@ -9,16 +9,16 @@ what they publish.
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-main-0.3.0.png" alt="Main screen: live card, programmes, an episode playing" width="270">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-settings-0.3.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, Acerca de" width="270">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-settings-0.3.0.png" alt="Ajustes: programmes, what to play next, how long to keep downloads, downloads folder, Acerca de" width="270">
 </p>
 
 ## Download
 
-**[simpleSER-0.3.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.3.0.apk)**
+**[simpleSER-0.4.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.4.0.apk)**
 (Android 8.0 or newer). What's in each version: [CHANGELOG.md](CHANGELOG.md). All versions are
 in [releases/](releases/).
 
-SHA-256 of simpleSER-0.3.0.apk: `7ec40bf5054d777196cd0a06b41e7686312c7038829c7f50017d70342f98b180`
+SHA-256 of simpleSER-0.4.0.apk: `7ec40bf5054d777196cd0a06b41e7686312c7038829c7f50017d70342f98b180`
 
 ## Install
 

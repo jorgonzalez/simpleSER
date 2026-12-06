@@ -7,6 +7,8 @@ commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-06
+
 - "Abrir carpeta de descargas" in the settings opens the downloaded episodes in Android's
   Files app, where simpleSER now appears as a location; files show the episode's title.
 - "Compartir enlace" in the long-press menu of an episode shares its title and the direct
