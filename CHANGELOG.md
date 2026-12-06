@@ -7,6 +7,8 @@ commit id; version, build and commit show at the bottom of the main screen.
 
 ## Unreleased
 
+- Long-press an episode (or tap its check mark) to mark it as heard or not heard. One
+  marked not heard starts from the beginning and plays again when the previous one ends.
 - Listening again to a finished episode with "Al terminar un episodio" on, the next
   episodes play too, even if they were finished before. Until now playback stopped after
   that one episode.

@@ -54,7 +54,9 @@ To update, install the newer APK the same way: your positions, downloads and set
 - The lists update every time the app is opened, if there is internet. The last list of each
   programme is kept on the phone, so without internet the app still shows it (with your
   downloads) and says it couldn't update.
-- Remembers where you left each episode and marks finished ones.
+- Remembers where you left each episode and marks finished ones. Long-press an episode (or
+  tap its check mark) to mark it as heard or not heard; one marked not heard starts from the
+  beginning and is no longer skipped by "Al terminar un episodio".
 - Long titles scroll so they can be read.
 - Playback speed button for podcasts: x1, x1,25, x1,50, x2. Back and forward buttons skip
   15 seconds.
