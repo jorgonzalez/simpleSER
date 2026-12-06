@@ -1,5 +1,7 @@
 package com.simpleser.app
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
@@ -66,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
@@ -381,6 +384,7 @@ private fun EpisodeRow(
     var done by remember(episode.id, current, ui.isPlaying) { mutableStateOf(positions.isDone(episode.id)) }
     var menuOpen by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
+    val context = LocalContext.current
     val position = if (current) ui.position else saved
     val details = listOfNotNull(
         episode.published?.let { DATE.format(Date(it)) },
@@ -400,17 +404,15 @@ private fun EpisodeRow(
         },
     ).joinToString(" · ")
 
-    // Long press (or a tap on the "escuchado" mark): a menu to mark it as heard or not.
+    // Long press (or a tap on the "escuchado" mark): a menu to share it or mark it as heard or not.
     Box {
         Row(
             Modifier.fillMaxWidth()
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = {
-                        if (!current) {
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            menuOpen = true
-                        }
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        menuOpen = true
                     },
                     onLongClickLabel = "Más opciones",
                 )
@@ -435,6 +437,13 @@ private fun EpisodeRow(
             }
         }
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text("Compartir enlace") },
+                onClick = {
+                    menuOpen = false
+                    shareEpisode(context, episode)
+                },
+            )
             // The episode in the player keeps saving its position, so it can't be marked heard.
             if (done && !current) {
                 DropdownMenuItem(
@@ -459,6 +468,18 @@ private fun EpisodeRow(
             }
         }
     }
+}
+
+/**
+ * Opens Android's share sheet with the episode's title and the address of its MP3, which
+ * plays in any browser or podcast app. The feeds have no web page per episode.
+ */
+private fun shareEpisode(context: Context, episode: Episode) {
+    val send = Intent(Intent.ACTION_SEND)
+        .setType("text/plain")
+        .putExtra(Intent.EXTRA_SUBJECT, episode.title)
+        .putExtra(Intent.EXTRA_TEXT, episode.title + "\n" + episode.url)
+    context.startActivity(Intent.createChooser(send, "Compartir episodio"))
 }
 
 /** Download, cancel (while running) or delete (when finished, after asking). */
