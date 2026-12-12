@@ -28,6 +28,10 @@ SHA-256 de simpleSER-0.4.0.apk: `efd9e46cd0bce02ace3a3bf157c38af4b514ecf4cecc0f0
    de archivos): permítelo, vuelve atrás y toca **Instalar**.
 3. Abre **simpleSER** desde el cajón de aplicaciones.
 
+**Si tienes simpleSER 0.4.0 o anterior**, desinstálala antes de instalar una versión más
+nueva: desde entonces el APK va firmado con otra clave y Android no deja actualizar encima.
+Se pierden las posiciones, las descargas y los ajustes; solo hay que hacerlo una vez.
+
 Para actualizar, instala el APK nuevo de la misma forma: se conservan las posiciones, las
 descargas y los ajustes.
 
@@ -85,7 +89,12 @@ o 21); `./gradlew` encuentra solo el JDK de Android Studio.
 ./gradlew :app:testDebugUnitTest     # tests unitarios
 ./gradlew :app:assembleDebug         # app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk   # móvil con depuración USB activada
+./gradlew :app:assembleRelease       # app/build/outputs/apk/release/, reducido con R8
 ```
+
+La versión de publicación se firma con la clave de `signing/` (`keystore.properties` y el
+`.jks`), que no está en el repositorio. Sin ella el APK de publicación sale sin firmar, que es
+lo que usa F-Droid, porque firma con su propia clave.
 
 La ficha de la tienda (título, descripciones, novedades, capturas) está en
 `fastlane/metadata/android/es-ES/`, en español, con la estructura que lee F-Droid.

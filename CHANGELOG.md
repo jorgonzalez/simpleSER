@@ -8,6 +8,11 @@ principal.
 
 ## Sin publicar
 
+- El APK pesa unos 2 MB en vez de 19: ahora es una versión de publicación que deja fuera
+  el código que la app no usa. Va firmado con una clave nueva de simpleSER, así que quien
+  tenga la 0.4.0 o una anterior debe desinstalarla una vez antes de instalar esta (se
+  pierden las posiciones, las descargas y los ajustes).
+
 ## 0.4.0 - 2026-12-06
 
 - "Abrir carpeta de descargas", en los ajustes, abre los episodios descargados en la app
