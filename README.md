@@ -15,11 +15,11 @@ app solo reproduce lo que publican.
 
 ## Descarga
 
-**[simpleSER-0.4.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.4.0.apk)**
+**[simpleSER-0.5.0.apk](https://github.com/jorgonzalez/simpleSER/raw/main/releases/simpleSER-0.5.0.apk)**
 (Android 8.0 o posterior). Qué trae cada versión: [CHANGELOG.md](CHANGELOG.md). Todas las
 versiones están en [releases/](releases/).
 
-SHA-256 de simpleSER-0.4.0.apk: `efd9e46cd0bce02ace3a3bf157c38af4b514ecf4cecc0f0e174137b8256ecee2`
+SHA-256 de simpleSER-0.5.0.apk: `088d011d3393e873ee1755ef937770c8bb940d6c8ee9638d911d61817ed14aef`
 
 ## Instalación
 
