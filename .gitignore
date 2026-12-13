@@ -11,3 +11,6 @@ captures/
 .DS_Store
 .kotlin/
 .tmp/
+
+# Release signing key and its passwords: never commit, back them up elsewhere
+signing/

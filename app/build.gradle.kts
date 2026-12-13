@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -20,6 +22,12 @@ fun git(vararg args: String): String? = try {
 val gitCommit = (git("rev-parse", "--short", "HEAD") ?: "unknown") +
     if (git("status", "--porcelain") != null) "-dirty" else ""
 
+// The release signing key lives in signing/ (git-ignored, never committed). Without it
+// (CI, F-Droid, other machines) the release APK is built unsigned; F-Droid signs its own.
+val signingProps = rootProject.file("signing/keystore.properties").takeIf { it.exists() }?.let { f ->
+    Properties().apply { f.inputStream().use { load(it) } }
+}
+
 android {
     namespace = "com.simpleser.app"
     compileSdk = 35
@@ -33,9 +41,25 @@ android {
         buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
     }
 
+    signingConfigs {
+        if (signingProps != null) {
+            create("release") {
+                storeFile = rootProject.file("signing/" + signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+            // R8 drops the code and resources the app never uses (most of the libraries,
+            // and all but a few Material icons): about 19 MB down to a few.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
 
