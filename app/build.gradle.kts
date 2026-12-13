@@ -36,8 +36,8 @@ android {
         applicationId = "com.simpleser.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 400
-        versionName = "0.4.0"
+        versionCode = 500
+        versionName = "0.5.0"
         buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
     }
 
