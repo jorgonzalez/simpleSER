@@ -1,0 +1,2 @@
+- El APK pesa unos 2 MB en vez de 19.
+- Va firmado con una clave nueva: si tienes la 0.4.0 o anterior, desinstálala una vez antes de instalar esta (se pierden posiciones, descargas y ajustes).
